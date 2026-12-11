@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>干旱区河岸林植物群落研究 · Web of Science 趋势分析</title>
+<style>
+.viz-root{
+  color-scheme:light;
+  --surface-0:#f6f6f4; --surface-1:#ffffff; --line:#e4e4e0; --grid:#efefec;
+  --text-primary:#191919; --text-secondary:#666666; --text-muted:#8d8d8d;
+  --series-1:#257de0; --up:#257de0; --down:#ec4647; --neutral:#b9b9b9; --neutral-strong:#8d8d8d;
+  --hover:#f1f5fb;
+}
+:root[data-theme="dark"] .viz-root{
+  color-scheme:dark;
+  --surface-0:#121212; --surface-1:#191919; --line:#2e2e2e; --grid:#242424;
+  --text-primary:#efefef; --text-secondary:#9c9c9c; --text-muted:#7a7a7a;
+  --series-1:#338ced; --up:#338ced; --down:#eb6263; --neutral:#4a4a4a; --neutral-strong:#7a7a7a;
+  --hover:#1f2733;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--surface-0)}
+body{font:14px/1.6 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.viz-root{color:var(--text-primary);background:var(--surface-0);min-height:100vh}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 24px 60px}
+header{display:flex;align-items:flex-start;gap:16px;margin-bottom:8px}
+header h1{font-size:24px;line-height:1.3;margin:0}
+header .sub{color:var(--text-secondary);font-size:13px;margin-top:6px}
+header .sp{flex:1}
+.btn{background:var(--surface-1);border:1px solid var(--line);color:var(--text-secondary);border-radius:8px;padding:5px 10px;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
+.btn:hover{color:var(--text-primary)}
+#fs{display:none}.embed #fs{display:inline-block}.embed #theme{display:none}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 22px;position:sticky;top:0;background:var(--surface-0);padding:8px 0;z-index:3;border-bottom:1px solid var(--line)}
+nav.toc a{font-size:12.5px;color:var(--text-secondary);text-decoration:none;padding:3px 10px;border-radius:14px;border:1px solid var(--line);background:var(--surface-1)}
+nav.toc a:hover{color:var(--text-primary)}
+section{background:var(--surface-1);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:18px}
+section h2{font-size:17px;margin:0 0 4px}
+section h3{font-size:14px;margin:0 0 6px}
+section .lead{color:var(--text-secondary);font-size:13px;margin:0 0 14px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.kpi{background:var(--surface-1);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi b{display:block;font-size:26px;line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--text-secondary);font-size:12.5px}
+.grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+.half{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+svg{display:block;width:100%;overflow:visible}
+svg text{fill:var(--text-secondary);font-size:11px}
+svg .ax{stroke:var(--line)} svg .gr{stroke:var(--grid)}
+svg .lbl{fill:var(--text-primary);font-size:12px}
+svg .muted{fill:var(--text-muted)}
+.bar{fill:var(--series-1)} .bar:hover,.bar.hl{opacity:.75}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--surface-1);color:var(--text-secondary);border-radius:14px;padding:2px 12px;cursor:pointer}
+.tabs button.on{background:var(--text-primary);color:var(--surface-1);border-color:var(--text-primary)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--text-secondary);margin:4px 0 10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.legend i.ln{width:16px;height:2px;border-radius:1px;vertical-align:3px}
+.legend i.sq{border-radius:2px}
+.row{cursor:pointer}
+.row:hover rect.bg,.row.sel rect.bg{fill:var(--hover)}
+.row rect.bg{fill:transparent}
+#tip{position:fixed;pointer-events:none;background:var(--surface-1);color:var(--text-primary);border:1px solid var(--line);border-radius:8px;padding:8px 11px;font-size:12px;box-shadow:0 6px 24px rgba(0,0,0,.18);display:none;z-index:20;max-width:320px}
+#tip b{font-size:14px;font-variant-numeric:tabular-nums}
+#tip .k{color:var(--text-secondary)}
+#tip .key{display:inline-block;width:12px;height:2px;margin-right:6px;vertical-align:3px}
+.detail{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--surface-0)}
+.detail h3{margin:0 0 2px;font-size:14px}
+.detail .m{color:var(--text-secondary);font-size:12px}
+.themes{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.th{min-width:0;border:1px solid var(--line);border-radius:10px;padding:12px 12px 10px;cursor:pointer}
+.th:hover{background:var(--hover)}
+.th .id{font-size:11.5px;color:var(--text-muted)}
+.th h4{margin:0 0 6px;font-size:13.5px;line-height:1.35;min-height:36px}
+.th .big{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
+.th .s{display:flex;justify-content:space-between;color:var(--text-secondary);font-size:11.5px;margin-top:2px}
+.th .s b{color:var(--text-primary);font-weight:600}
+.topics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tp{min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.tp h4{margin:0;font-size:13.5px}
+.tp .w{color:var(--text-muted);font-size:11px;line-height:1.4;margin:2px 0 4px;height:31px;overflow:hidden}
+.tp .s{display:flex;justify-content:space-between;color:var(--text-secondary);font-size:11.5px}
+.tp .s b{color:var(--text-primary);font-weight:600}
+.phr ol{margin:0;padding-left:0;list-style:none;font-size:12.5px}
+.phr li{display:grid;grid-template-columns:1fr 80px 70px;gap:8px;align-items:center;padding:2px 0;border-bottom:1px dashed var(--grid)}
+.phr li span small{color:var(--text-muted);margin-left:6px}
+.phr li em{font-style:normal;color:var(--text-secondary);text-align:right;font-variant-numeric:tabular-nums}
+.phr .mini{height:10px}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{padding:5px 8px;border-bottom:1px solid var(--grid);text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+th{color:var(--text-secondary);font-weight:500;cursor:pointer;user-select:none;position:sticky;top:0;background:var(--surface-1)}
+th:hover{color:var(--text-primary)}
+td.ok{color:var(--text-primary)} td.no{color:var(--down)}
+details summary{cursor:pointer;color:var(--text-secondary);font-size:13px;margin-top:10px}
+.tablebox{max-height:420px;overflow:auto;margin-top:8px}
+.note{color:var(--text-secondary);font-size:12.5px;line-height:1.7}
+.reco{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.rc{border:1px solid var(--line);border-left:3px solid var(--series-1);border-radius:10px;padding:12px 14px}
+.rc h4{margin:0 0 4px;font-size:14px}
+.rc h4 small{color:var(--text-muted);font-weight:400;margin-right:6px}
+.rc p{margin:0;font-size:13px;color:var(--text-secondary)}
+.rc .ev{margin-top:6px;font-size:12px;color:var(--text-muted)}
+.mine{color:var(--series-1);font-weight:600}
+.cav{font-size:12px;color:var(--text-muted);margin-top:8px}
+.papers{margin:0;padding-left:20px;font-size:13px}
+.papers li{margin:4px 0}
+.papers a{color:var(--text-primary);text-decoration:none;border-bottom:1px dotted var(--neutral-strong)}
+.papers a:hover{color:var(--series-1)}
+.papers .m{color:var(--text-muted);font-size:12px}
+@media (max-width:980px){.themes{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2,.half,.reco{grid-template-columns:1fr}.topics{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.topics,.themes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="viz-root">
+<div class="wrap">
+  <header>
+    <div>
+      <h1>干旱区河岸林植物群落研究：2000–2026 年趋势与你的五大研究内容</h1>
+      <div class="sub" id="sub"></div>
+    </div>
+    <div class="sp"></div>
+    <button class="btn" id="other"></button>
+    <button class="btn" id="theme">◐ 明暗</button>
+    <button class="btn" id="fs">⤢ 全屏</button>
+  </header>
+  <nav class="toc">
+    <a href="#s-out">发文量</a><a href="#s-themes">五大内容</a><a href="#s-terms">术语涨落</a><a href="#s-map">热度 × 影响力</a>
+    <a href="#s-gap">研究空白</a><a href="#s-kw">作者关键词</a><a href="#s-topics">研究主题</a><a href="#s-reg">区域与物种</a><a href="#s-jour">期刊</a>
+    <a href="#s-cmp" id="nav-cmp">与 OpenAlex 对照</a><a href="#s-papers">近年高被引</a><a href="#s-reco">方向建议</a><a href="#s-method">方法与局限</a>
+  </nav>
+
+  <div class="kpis" id="kpis"></div>
+  <p class="note" id="smalln" style="display:none;margin:-6px 0 18px"></p>
+
+  <section id="s-out">
+    <h2>每年发文量，以及中国与美国作者的占比</h2>
+    <p class="lead">左：每年的相关论文数。右：有中国 / 美国机构作者的论文占当年论文的比例（一篇可同时计入两国）。</p>
+    <div class="grid2">
+      <div><svg id="c-out" height="230"></svg></div>
+      <div><div class="legend"><span><i class="ln" style="background:var(--series-1)"></i>中国</span><span><i class="ln" style="background:var(--neutral-strong)"></i>美国</span></div><svg id="c-cn" height="200"></svg></div>
+    </div>
+  </section>
+
+  <section id="s-themes">
+    <h2>你的五大研究内容在领域里的热度</h2>
+    <p class="lead">一篇论文只要提到某项内容下的任一术语，就计入该内容。大数字是早期 → 近期的论文占比；曲线是逐年占比（3 年滑动平均）；相对被引 1 = 与同年论文平均持平。点卡片可在下方查看它包含的术语。</p>
+    <div class="themes" id="themes"></div>
+  </section>
+
+  <section id="s-terms">
+    <h2>术语涨落：早期与近期的论文占比</h2>
+    <p class="lead" id="terms-lead"></p>
+    <div class="tabs" id="t-grp"></div>
+    <div class="legend" id="terms-legend"></div>
+    <div class="grid2">
+      <div><svg id="c-dumb"></svg></div>
+      <div><div class="detail" id="detail"></div></div>
+    </div>
+    <details><summary>查看全部术语的数据表（可点表头排序）</summary><div class="tablebox"><table id="tbl"></table></div></details>
+  </section>
+
+  <section id="s-map">
+    <h2>热度变化与引用影响力</h2>
+    <p class="lead">横轴：占比从早期到近期变化了多少个百分点；纵轴：含该术语论文的平均被引，按同年论文平均被引归一化。右上角 = 正在升温、而且被引更高的方向。只画 30 篇以上的术语。</p>
+    <div class="legend"><span><i style="background:var(--series-1)"></i>你五大内容里的术语</span><span><i style="background:var(--neutral)"></i>领域中的其他方向</span></div>
+    <svg id="c-map" height="480"></svg>
+  </section>
+
+  <section id="s-gap">
+    <h2>研究空白：你的研究组合，过去 27 年有多少篇</h2>
+    <p class="lead">把你论文设计中的几种组合拿到全库里数：同一篇论文同时提到两类术语才算。篇数少，说明这个交叉点还很少有人做。灰色文字、标"参照"的三行不是空白，是同类里的常见做法，放在这里和它上面一行比较：例如"塔里木河上、中游或全干流"有多少篇，要和"塔里木河下游"放在一起看才知道算不算少。</p>
+    <div class="legend"><span><i class="sq" style="background:var(--neutral)"></i>2000–2021</span><span><i class="sq" style="background:var(--series-1)"></i>近 5 年（2022–2026）</span></div>
+    <svg id="c-gap"></svg>
+    <p class="cav">按术语共现计数，是"有多少论文同时提到"，不代表这些论文都真正研究了这个交叉问题；少数几篇也值得你逐篇读一下，看是否已有人做过。</p>
+  </section>
+
+  <section id="s-kw">
+    <h2>作者关键词：最常用的，以及升降最显著的</h2>
+    <p class="lead" id="kw-lead"></p>
+    <div class="half">
+      <div><h3>最常用的 30 个作者关键词</h3><svg id="c-kw"></svg></div>
+      <div class="phr">
+        <h3>上升最显著</h3><ol id="k-up"></ol>
+        <h3 style="margin-top:16px">下降最显著</h3><ol id="k-down"></ol>
+      </div>
+    </div>
+    <p class="cav">数字为使用该关键词的论文占"有作者关键词的论文"的比例（早期 → 近期），按对数优势比 z 值排序；已去掉 arid、China 这类宽泛词。</p>
+  </section>
+
+  <section id="s-topics">
+    <h2>主题模型自动归纳出的 12 个研究主题</h2>
+    <p class="lead">对标题、摘要和作者关键词做 NMF 主题模型，不预设词表。曲线为该主题在当年论文中的平均权重；按近 10 年斜率从升到降排列。主题名是我根据高权重词所起。</p>
+    <div class="topics" id="topics"></div>
+  </section>
+
+  <section id="s-reg">
+    <h2>研究区域与研究物种：早期与近期的占比</h2>
+    <p class="lead">按标题、摘要和关键词中出现的地名、物种名统计，一篇论文可计入多个。</p>
+    <div class="half">
+      <div><h3>研究区域</h3><svg id="c-reg"></svg></div>
+      <div><h3>研究物种</h3><svg id="c-sp"></svg></div>
+    </div>
+  </section>
+
+  <section id="s-jour">
+    <h2>发表本领域论文最多的 20 种期刊</h2>
+    <p class="lead">灰色为 2000–2021 年，蓝色为近 5 年（2022–2026）。近 5 年占比高的期刊，是这个方向现在比较活跃的投稿去处。</p>
+    <div class="legend"><span><i class="sq" style="background:var(--neutral)"></i>2000–2021</span><span><i class="sq" style="background:var(--series-1)"></i>近 5 年（2022–2026）</span></div>
+    <svg id="c-jour"></svg>
+  </section>
+
+  <section id="s-cmp">
+    <h2 id="cmp-title">与 OpenAlex 分析结果对照</h2>
+    <p class="lead" id="cmp-lead"></p>
+    <div class="tablebox" style="max-height:none"><table id="cmp"></table></div>
+    <p class="cav" id="cmp-cav"></p>
+  </section>
+
+  <section id="s-papers">
+    <h2>近年高被引论文（2019–2024）</h2>
+    <p class="lead">只列与你五大内容关系较近的论文（至少提到其中 3 个术语），按"被引数 ÷ 同年论文平均被引"排序，避免新论文吃亏。点标题打开 DOI。</p>
+    <ol class="papers" id="papers"></ol>
+  </section>
+
+  <section id="s-reco">
+    <h2>对你研究方向的建议</h2>
+    <p class="lead">按你的五大研究内容逐条对照数据。这是我的解读，每条下方列出依据。</p>
+    <div class="reco" id="reco"></div>
+  </section>
+
+  <section id="s-method">
+    <h2>方法与局限</h2>
+    <div class="note" id="method"></div>
+  </section>
+</div>
+</div>
+<div id="tip" role="tooltip"></div>
+<script>
+const D = {"meta": {"source": "Web of Science 核心合集", "query": "TS=((riparian AND (arid OR desert* OR dryland* OR semiarid OR \"semi-arid\")) OR \"Populus euphratica\" OR \"Tamarix ramosissima\")", "records": 3317, "corpus": 330, "dropped": {"not in journal list": 2892, "not plant": 79, "year": 5, "paleo / geology": 11}, "years": [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026], "early": [2000, 2016], "recent": [2022, 2026], "with_de": 294, "journal_filter": {"name": "2026新锐分区1区top", "n": 1911}, "plant_corpus": 2557}, "n_year": [9, 3, 4, 9, 6, 8, 11, 8, 8, 9, 8, 10, 14, 11, 6, 11, 10, 9, 11, 12, 20, 15, 28, 13, 28, 27, 22], "themes": [{"id": "01", "name": "群落分布、多样性与立地", "n": 95, "early": 25.52, "recent": 33.9, "slope10": -0.032, "impact": 1.07, "series": [25.0, 25.0, 12.5, 21.05, 30.43, 40.0, 40.74, 29.63, 32.0, 20.0, 29.63, 18.75, 22.86, 19.35, 17.86, 22.22, 20.0, 26.67, 34.38, 32.56, 27.66, 30.16, 35.71, 39.13, 36.76, 28.57, 26.53]}, {"id": "02", "name": "种间关系、生态位与共存", "n": 79, "early": 22.07, "recent": 28.81, "slope10": 2.64, "impact": 1.01, "series": [41.67, 37.5, 12.5, 15.79, 8.7, 12.0, 18.52, 22.22, 16.0, 8.0, 7.41, 15.62, 17.14, 25.81, 39.29, 40.74, 30.0, 13.33, 15.62, 18.6, 23.4, 23.81, 25.0, 21.74, 26.47, 31.17, 38.78]}, {"id": "03", "name": "空间格局、生活史与更新", "n": 122, "early": 33.1, "recent": 42.37, "slope10": 0.706, "impact": 0.85, "series": [41.67, 50.0, 56.25, 36.84, 21.74, 8.0, 25.93, 33.33, 36.0, 24.0, 14.81, 31.25, 31.43, 38.71, 46.43, 44.44, 46.67, 36.67, 37.5, 34.88, 31.91, 38.1, 39.29, 39.13, 39.71, 42.86, 46.94]}, {"id": "04", "name": "遗传结构与适应性进化", "n": 52, "early": 14.48, "recent": 13.56, "slope10": -0.455, "impact": 1.3, "series": [0.0, 6.25, 6.25, 5.26, 8.7, 12.0, 18.52, 18.52, 20.0, 24.0, 18.52, 15.62, 14.29, 12.9, 21.43, 14.81, 16.67, 16.67, 15.62, 23.26, 23.4, 19.05, 16.07, 13.04, 16.18, 14.29, 14.29]}, {"id": "05", "name": "水盐驱动、稳定与阈值", "n": 190, "early": 53.79, "recent": 64.41, "slope10": 2.946, "impact": 1.04, "series": [50.0, 43.75, 31.25, 36.84, 43.48, 64.0, 70.37, 77.78, 68.0, 60.0, 51.85, 43.75, 45.71, 51.61, 60.71, 55.56, 50.0, 43.33, 37.5, 46.51, 57.45, 66.67, 66.07, 59.42, 64.71, 64.94, 71.43]}], "theme_names": {"01": "群落分布、多样性与立地", "02": "种间关系、生态位与共存", "03": "空间格局、生活史与更新", "04": "遗传结构与适应性进化", "05": "水盐驱动、稳定与阈值", "--": "领域中的其他方向"}, "terms": [{"id": "div", "zh": "物种多样性", "theme": "01", "n": 42, "early": 11.72, "recent": 14.41, "slope10": 0.009, "impact": 1.16, "series": [0.0, 6.25, 12.5, 15.79, 8.7, 16.0, 18.52, 18.52, 12.0, 4.0, 14.81, 12.5, 17.14, 9.68, 10.71, 7.41, 10.0, 13.33, 15.62, 11.63, 10.64, 11.11, 16.07, 15.94, 16.18, 12.99, 12.24]}, {"id": "beta", "zh": "β多样性 / 物种周转", "theme": "01", "n": 1, "early": 0.0, "recent": 0.85, "slope10": 0.022, "impact": 1.0, "series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.59, 1.79, 1.45, 0.0, 0.0, 0.0]}, {"id": "func", "zh": "功能多样性 / 功能性状", "theme": "01", "n": 6, "early": 2.07, "recent": 2.54, "slope10": 0.27, "impact": 1.69, "series": [0.0, 0.0, 0.0, 5.26, 4.35, 4.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.86, 3.23, 7.14, 3.7, 3.33, 0.0, 0.0, 0.0, 0.0, 1.59, 3.57, 4.35, 2.94, 1.3, 0.0]}, {"id": "phylo", "zh": "谱系多样性", "theme": "01", "n": 0, "early": 0.0, "recent": 0.0, "slope10": 0.0, "impact": 0, "series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}, {"id": "comm", "zh": "群落组成 / 群落类型", "theme": "01", "n": 32, "early": 10.34, "recent": 8.47, "slope10": -0.669, "impact": 1.11, "series": [16.67, 12.5, 0.0, 10.53, 17.39, 24.0, 14.81, 11.11, 12.0, 12.0, 7.41, 3.12, 5.71, 9.68, 10.71, 7.41, 3.33, 3.33, 12.5, 16.28, 12.77, 12.7, 8.93, 11.59, 7.35, 6.49, 4.08]}, {"id": "ord", "zh": "排序分析（CCA / RDA / PCA）", "theme": "01", "n": 11, "early": 2.07, "recent": 4.24, "slope10": -0.585, "impact": 0.89, "series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.7, 3.7, 4.0, 0.0, 3.7, 6.25, 5.71, 3.23, 0.0, 0.0, 3.33, 6.67, 6.25, 4.65, 2.13, 4.76, 5.36, 4.35, 4.41, 2.6, 4.08]}, {"id": "grad", "zh": "环境梯度 / 距河梯度", "theme": "01", "n": 14, "early": 2.07, "recent": 7.63, "slope10": 0.674, "impact": 0.75, "series": [8.33, 6.25, 0.0, 0.0, 4.35, 4.0, 3.7, 0.0, 4.0, 4.0, 3.7, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.33, 3.12, 4.65, 2.13, 4.76, 7.14, 7.25, 8.82, 6.49, 8.16]}, {"id": "map", "zh": "植被制图 / GIS / 分布模型", "theme": "01", "n": 24, "early": 4.14, "recent": 10.17, "slope10": -0.452, "impact": 0.84, "series": [0.0, 0.0, 6.25, 5.26, 8.7, 4.0, 3.7, 0.0, 4.0, 4.0, 7.41, 6.25, 5.71, 3.23, 0.0, 3.7, 6.67, 10.0, 15.62, 11.63, 8.51, 6.35, 8.93, 11.59, 11.76, 9.09, 8.16]}, {"id": "hyper", "zh": "高光谱", "theme": "01", "n": 4, "early": 2.07, "recent": 0.85, "slope10": 0.157, "impact": 0.65, "series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 4.0, 4.0, 3.7, 0.0, 0.0, 3.23, 3.57, 7.41, 3.33, 3.33, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.47, 1.3, 2.04]}, {"id": "niche", "zh": "生态位", "theme": "02", "n": 5, "early": 0.69, "recent": 3.39, "slope10": 0.653, "impact": 0.7, "series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.57, 3.7, 3.33, 0.0, 0.0, 0.0, 0.0, 0.0, 1.79, 2.9, 4.41, 3.9, 4.08]}, {"id": "assoc", "zh": "种间关联", "theme": "02", "n": 4, "early": 0.0, "recent": 2.54, "slope10": 0.278, "impact": 1.06, "series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.13, 3.17, 5.36, 2.9, 2.94, 1.3, 2.04]}, {"id": "compet", "zh": "竞争", "theme": "02", "n": 14, "early": 6.21, "recent": 4.24, "slope10": 0.832, "impact": 0.79, "series": [16.67, 12.5, 6.25, 5.26, 4.35, 0.0, 11.11, 11.11, 12.0, 0.0, 0.0, 6.25, 5.71, 6.45, 3.57, 3.7, 3.33, 0.0, 0.0, 0.0, 0.0, 1.59, 1.79, 1.45, 2.94, 5.19, 8.16]}, {"id": "facil", "zh": "促进 / 正相互作用", "theme": "02", "n": 0, "early": 0.0, "recent": 0.0, "slope10": 0.0, "impact": 0, "series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}, {"id": "coex", "zh": "物种共存", "theme": "02", "n": 5, "early": 1.38, "recent": 0.85, "slope10": -0.229, "impact": 0.54, "series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.23, 7.14, 7.41, 3.33, 3.33, 3.12, 4.65, 2.13, 1.59, 0.0, 0.0, 0.0, 1.3, 2.04]}, {"id": "netw", "zh": "相互作用网络", "theme": "02", "n": 4, "early": 0.0, "recent": 3.39, "slope10": 0.761, "impact": 0.29, "series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.45, 2.94, 5.19, 6.12]}, {"id": "iso", "zh": "稳定同位素", "theme": "02", "n": 29, "early": 6.9, "recent": 11.02, "slope10": 0.554, "impact": 0.96, "series": [8.33, 12.5, 6.25, 10.53, 4.35, 4.0, 0.0, 0.0, 0.0, 4.0, 3.7, 6.25, 8.57, 9.68, 10.71, 11.11, 10.0, 10.0, 6.25, 6.98, 10.64, 15.87, 16.07, 11.59, 5.88, 9.09, 10.2]}, {"id": "wsrc", "zh": "水分来源 / 用水策略", "theme": "02", "n": 43, "early": 11.72, "recent": 15.25, "slope10": 0.578, "impact": 1.23, "series": [25.0, 18.75, 0.0, 0.0, 0.0, 8.0, 14.81, 18.52, 12.0, 4.0, 3.7, 3.12, 2.86, 9.68, 21.43, 29.63, 20.0, 13.33, 12.5, 11.63, 12.77, 15.87, 17.86, 14.49, 10.29, 12.99, 16.33]}, {"id": "stab", "zh": "群落 / 生态系统稳定性", "theme": "02", "n": 1, "early": 0.0, "recent": 0.0, "slope10": -0.04, "impact": 0.19, "series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.13, 1.59, 1.79, 0.0, 0.0, 0.0, 0.0]}, {"id": "resil", "zh": "韧性 / 恢复力", "theme": "--", "n": 11, "early": 1.38, "recent": 6.78, "slope10": 1.395, "impact": 1.88, "series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.7, 3.7, 4.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.57, 3.7, 3.33, 0.0, 0.0, 0.0, 2.13, 3.17, 3.57, 2.9, 4.41, 9.09, 12.24]}, {"id": "pp", "zh": "点格局 / 空间格局", "theme": "03", "n": 24, "early": 6.9, "recent": 8.47, "slope10": -0.569, "impact": 1.26, "series": [8.33, 12.5, 12.5, 5.26, 0.0, 0.0, 3.7, 11.11, 12.0, 8.0, 0.0, 6.25, 8.57, 9.68, 10.71, 7.41, 10.0, 6.67, 9.38, 6.98, 4.26, 11.11, 14.29, 13.04, 4.41, 2.6, 2.04]}, {"id": "ibm", "zh": "个体基 / 种群动态模型", "theme": "03", "n": 2, "early": 0.69, "recent": 0.85, "slope10": 0.157, "impact": 0.29, "series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.57, 3.7, 3.33, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.47, 1.3, 2.04]}, {"id": "recruit", "zh": "更新 / 幼苗 / 种子", "theme": "03", "n": 40, "early": 13.79, "recent": 11.02, "slope10": 0.361, "impact": 0.87, "series": [16.67, 18.75, 25.0, 15.79, 13.04, 8.0, 14.81, 11.11, 12.0, 8.0, 7.41, 9.38, 11.43, 12.9, 21.43, 18.52, 23.33, 13.33, 9.38, 6.98, 8.51, 7.94, 5.36, 2.9, 11.76, 15.58, 22.45]}, {"id": "age", "zh": "龄级 / 径级 / 林分结构", "theme": "03", "n": 10, "early": 2.07, "recent": 4.24, "slope10": 0.592, "impact": 0.79, "series": [0.0, 12.5, 12.5, 10.53, 0.0, 0.0, 0.0, 3.7, 4.0, 4.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.33, 4.26, 4.76, 5.36, 2.9, 4.41, 3.9, 6.12]}, {"id": "mort", "zh": "死亡 / 衰退", "theme": "03", "n": 16, "early": 4.14, "recent": 4.24, "slope10": -0.422, "impact": 0.87, "series": [8.33, 6.25, 6.25, 0.0, 4.35, 4.0, 3.7, 0.0, 0.0, 0.0, 0.0, 3.12, 2.86, 3.23, 7.14, 11.11, 13.33, 10.0, 6.25, 4.65, 6.38, 6.35, 5.36, 1.45, 4.41, 5.19, 8.16]}, {"id": "growth", "zh": "生长 / 异速关系", "theme": "03", "n": 13, "early": 4.14, "recent": 4.24, "slope10": -0.096, "impact": 0.71, "series": [0.0, 0.0, 6.25, 5.26, 4.35, 0.0, 3.7, 7.41, 8.0, 8.0, 3.7, 6.25, 5.71, 6.45, 3.57, 0.0, 3.33, 3.33, 3.12, 2.33, 2.13, 3.17, 1.79, 2.9, 5.88, 5.19, 6.12]}, {"id": "ring", "zh": "树轮", "theme": "03", "n": 24, "early": 2.76, "recent": 11.02, "slope10": 1.223, "impact": 0.6, "series": [0.0, 6.25, 6.25, 5.26, 0.0, 0.0, 7.41, 11.11, 12.0, 4.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.12, 13.95, 14.89, 12.7, 7.14, 8.7, 10.29, 12.99, 14.29]}, {"id": "clonal", "zh": "克隆繁殖 / 根蘖", "theme": "03", "n": 1, "early": 0.69, "recent": 0.0, "slope10": 0.0, "impact": 0.85, "series": [0.0, 0.0, 6.25, 5.26, 4.35, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}, {"id": "succ", "zh": "演替 / 群落动态", "theme": "03", "n": 23, "early": 4.83, "recent": 9.32, "slope10": 0.805, "impact": 0.71, "series": [25.0, 25.0, 12.5, 5.26, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.7, 6.25, 8.57, 6.45, 3.57, 0.0, 0.0, 3.33, 6.25, 6.98, 8.51, 7.94, 8.93, 7.25, 8.82, 10.39, 12.24]}, {"id": "pheno", "zh": "物候", "theme": "03", "n": 14, "early": 4.14, "recent": 5.93, "slope10": 0.523, "impact": 0.89, "series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 9.38, 8.57, 16.13, 10.71, 11.11, 3.33, 3.33, 3.12, 2.33, 0.0, 1.59, 1.79, 5.8, 7.35, 7.79, 6.12]}, {"id": "gdiv", "zh": "遗传多样性 / 遗传结构", "theme": "04", "n": 5, "early": 2.76, "recent": 0.0, "slope10": -0.386, "impact": 0.99, "series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.7, 8.0, 8.0, 3.7, 0.0, 2.86, 3.23, 7.14, 3.7, 3.33, 3.33, 3.12, 2.33, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}, {"id": "gseq", "zh": "高通量测序 / SNP / 基因组", "theme": "04", "n": 24, "early": 6.21, "recent": 7.63, "slope10": 0.648, "impact": 1.09, "series": [0.0, 0.0, 0.0, 0.0, 4.35, 4.0, 7.41, 3.7, 4.0, 8.0, 11.11, 12.5, 11.43, 9.68, 10.71, 3.7, 3.33, 3.33, 3.12, 9.3, 10.64, 9.52, 7.14, 7.25, 7.35, 9.09, 8.16]}, {"id": "gadapt", "zh": "局地适应 / 适应性进化", "theme": "04", "n": 6, "early": 0.0, "recent": 3.39, "slope10": 0.414, "impact": 1.12, "series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.33, 4.26, 3.17, 5.36, 4.35, 5.88, 2.6, 2.04]}, {"id": "gmark", "zh": "分子标记（SSR 等）", "theme": "04", "n": 3, "early": 2.07, "recent": 0.0, "slope10": 0.0, "impact": 0.79, "series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.7, 8.0, 8.0, 3.7, 0.0, 2.86, 3.23, 3.57, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}, {"id": "gexpr", "zh": "基因表达 / 抗逆基因", "theme": "04", "n": 46, "early": 12.41, "recent": 11.86, "slope10": -0.661, "impact": 1.4, "series": [0.0, 6.25, 6.25, 5.26, 8.7, 12.0, 18.52, 14.81, 16.0, 20.0, 18.52, 15.62, 11.43, 9.68, 14.29, 11.11, 13.33, 16.67, 15.62, 20.93, 21.28, 17.46, 14.29, 11.59, 13.24, 12.99, 12.24]}, {"id": "salt", "zh": "土壤盐分 / 盐胁迫", "theme": "05", "n": 43, "early": 15.17, "recent": 12.71, "slope10": 1.143, "impact": 1.16, "series": [0.0, 0.0, 6.25, 10.53, 17.39, 20.0, 22.22, 18.52, 24.0, 32.0, 29.63, 18.75, 11.43, 9.68, 14.29, 7.41, 6.67, 0.0, 0.0, 11.63, 12.77, 17.46, 14.29, 13.04, 13.24, 10.39, 12.24]}, {"id": "sm", "zh": "土壤水分", "theme": "05", "n": 53, "early": 13.79, "recent": 15.25, "slope10": 0.016, "impact": 0.91, "series": [16.67, 12.5, 6.25, 10.53, 8.7, 16.0, 14.81, 22.22, 12.0, 8.0, 3.7, 6.25, 8.57, 16.13, 21.43, 25.93, 20.0, 16.67, 12.5, 16.28, 25.53, 25.4, 23.21, 13.04, 10.29, 14.29, 18.37]}, {"id": "gw", "zh": "地下水位 / 埋深", "theme": "05", "n": 110, "early": 29.66, "recent": 38.98, "slope10": 0.413, "impact": 1.05, "series": [33.33, 25.0, 6.25, 15.79, 21.74, 32.0, 33.33, 37.04, 36.0, 28.0, 33.33, 21.88, 22.86, 22.58, 35.71, 44.44, 40.0, 36.67, 28.12, 25.58, 29.79, 42.86, 48.21, 43.48, 35.29, 32.47, 32.65]}, {"id": "thr", "zh": "阈值 / 临界 / 分段回归", "theme": "05", "n": 24, "early": 6.21, "recent": 11.02, "slope10": 1.355, "impact": 0.99, "series": [8.33, 12.5, 12.5, 5.26, 0.0, 4.0, 7.41, 11.11, 8.0, 4.0, 0.0, 3.12, 5.71, 6.45, 7.14, 7.41, 10.0, 6.67, 3.12, 2.33, 2.13, 4.76, 7.14, 7.25, 10.29, 11.69, 16.33]}, {"id": "sem", "zh": "结构方程 / 路径分析", "theme": "05", "n": 4, "early": 0.0, "recent": 3.39, "slope10": 0.702, "impact": 0.34, "series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.79, 1.45, 4.41, 3.9, 6.12]}, {"id": "gam", "zh": "广义加性模型", "theme": "05", "n": 0, "early": 0.0, "recent": 0.0, "slope10": 0.0, "impact": 0, "series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}, {"id": "contrib", "zh": "驱动因子 / 相对贡献", "theme": "05", "n": 23, "early": 4.14, "recent": 11.02, "slope10": 2.106, "impact": 0.62, "series": [0.0, 0.0, 6.25, 10.53, 8.7, 4.0, 3.7, 3.7, 4.0, 0.0, 0.0, 6.25, 5.71, 9.68, 3.57, 3.7, 0.0, 0.0, 0.0, 0.0, 8.51, 9.52, 10.71, 4.35, 7.35, 14.29, 20.41]}, {"id": "ewc", "zh": "生态输水 / 环境流量", "theme": "05", "n": 36, "early": 3.45, "recent": 18.64, "slope10": 0.018, "impact": 1.0, "series": [8.33, 6.25, 6.25, 0.0, 0.0, 0.0, 0.0, 0.0, 4.0, 4.0, 11.11, 6.25, 8.57, 3.23, 3.57, 0.0, 6.67, 13.33, 15.62, 13.95, 10.64, 14.29, 16.07, 21.74, 22.06, 18.18, 14.29]}, {"id": "rs", "zh": "遥感（卫星 / 无人机）", "theme": "--", "n": 83, "early": 21.38, "recent": 30.51, "slope10": 0.7, "impact": 0.94, "series": [41.67, 31.25, 12.5, 15.79, 30.43, 20.0, 14.81, 7.41, 20.0, 20.0, 14.81, 18.75, 20.0, 25.81, 17.86, 25.93, 23.33, 26.67, 28.12, 25.58, 23.4, 25.4, 28.57, 31.88, 29.41, 29.87, 28.57]}, {"id": "ml", "zh": "机器学习", "theme": "--", "n": 19, "early": 2.07, "recent": 11.02, "slope10": 1.483, "impact": 1.04, "series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.7, 6.25, 5.71, 3.23, 0.0, 3.7, 3.33, 3.33, 3.12, 6.98, 6.38, 4.76, 3.57, 10.14, 13.24, 14.29, 12.24]}, {"id": "et", "zh": "蒸散发 / 蒸腾 / 液流", "theme": "--", "n": 89, "early": 31.72, "recent": 19.49, "slope10": -0.833, "impact": 0.98, "series": [50.0, 37.5, 18.75, 21.05, 30.43, 48.0, 44.44, 37.04, 24.0, 32.0, 37.04, 28.12, 17.14, 22.58, 28.57, 37.04, 26.67, 23.33, 25.0, 27.91, 34.04, 30.16, 25.0, 18.84, 14.71, 19.48, 20.41]}, {"id": "phys", "zh": "水力与光合生理", "theme": "--", "n": 68, "early": 23.45, "recent": 16.1, "slope10": -0.478, "impact": 0.96, "series": [25.0, 25.0, 25.0, 21.05, 26.09, 32.0, 33.33, 22.22, 12.0, 12.0, 14.81, 15.62, 22.86, 25.81, 25.0, 25.93, 26.67, 30.0, 18.75, 16.28, 23.4, 23.81, 26.79, 14.49, 11.76, 12.99, 18.37]}, {"id": "carbon", "zh": "碳 / 生物量 / 生产力", "theme": "--", "n": 50, "early": 13.1, "recent": 16.95, "slope10": -1.238, "impact": 1.0, "series": [8.33, 6.25, 12.5, 15.79, 17.39, 16.0, 14.81, 11.11, 4.0, 4.0, 3.7, 12.5, 14.29, 19.35, 21.43, 18.52, 23.33, 23.33, 25.0, 13.95, 10.64, 14.29, 17.86, 18.84, 14.71, 15.58, 14.29]}, {"id": "soilbio", "zh": "土壤养分与微生物", "theme": "--", "n": 40, "early": 11.03, "recent": 17.8, "slope10": 2.33, "impact": 1.08, "series": [8.33, 12.5, 12.5, 15.79, 8.7, 12.0, 7.41, 7.41, 8.0, 12.0, 22.22, 21.88, 17.14, 9.68, 3.57, 3.7, 3.33, 0.0, 3.12, 4.65, 6.38, 11.11, 14.29, 14.49, 19.12, 18.18, 22.45]}, {"id": "climate", "zh": "气候变化", "theme": "--", "n": 46, "early": 6.9, "recent": 21.19, "slope10": 1.638, "impact": 1.03, "series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.7, 3.7, 8.0, 4.0, 3.7, 3.12, 11.43, 16.13, 25.0, 14.81, 13.33, 10.0, 12.5, 18.6, 17.02, 19.05, 16.07, 11.59, 19.12, 23.38, 34.69]}, {"id": "drought", "zh": "干旱胁迫", "theme": "--", "n": 78, "early": 21.38, "recent": 26.27, "slope10": 1.657, "impact": 1.11, "series": [16.67, 12.5, 31.25, 26.32, 34.78, 28.0, 22.22, 14.81, 8.0, 12.0, 14.81, 21.88, 25.71, 25.81, 21.43, 22.22, 20.0, 23.33, 21.88, 27.91, 27.66, 22.22, 21.43, 14.49, 27.94, 28.57, 42.86]}, {"id": "human", "zh": "人类活动 / 土地利用", "theme": "--", "n": 64, "early": 13.1, "recent": 27.97, "slope10": 2.005, "impact": 1.29, "series": [16.67, 12.5, 12.5, 10.53, 13.04, 4.0, 7.41, 7.41, 16.0, 16.0, 18.52, 18.75, 14.29, 12.9, 10.71, 14.81, 13.33, 10.0, 15.62, 18.6, 21.28, 25.4, 28.57, 27.54, 25.0, 25.97, 28.57]}, {"id": "restore", "zh": "生态恢复", "theme": "--", "n": 67, "early": 15.86, "recent": 27.97, "slope10": 1.556, "impact": 1.06, "series": [0.0, 6.25, 18.75, 26.32, 26.09, 16.0, 11.11, 7.41, 16.0, 28.0, 25.93, 21.88, 11.43, 12.9, 14.29, 14.81, 16.67, 20.0, 25.0, 16.28, 12.77, 12.7, 21.43, 23.19, 29.41, 29.87, 34.69]}, {"id": "invasion", "zh": "外来入侵", "theme": "--", "n": 28, "early": 14.48, "recent": 3.39, "slope10": -0.418, "impact": 1.12, "series": [25.0, 25.0, 31.25, 31.58, 26.09, 16.0, 14.81, 11.11, 8.0, 0.0, 7.41, 12.5, 17.14, 12.9, 10.71, 7.41, 6.67, 10.0, 6.25, 6.98, 2.13, 3.17, 1.79, 2.9, 4.41, 3.9, 4.08]}, {"id": "flood", "zh": "洪水 / 水文情势", "theme": "--", "n": 55, "early": 20.69, "recent": 14.41, "slope10": 0.931, "impact": 0.92, "series": [41.67, 37.5, 25.0, 15.79, 13.04, 4.0, 18.52, 22.22, 24.0, 8.0, 3.7, 12.5, 20.0, 25.81, 32.14, 29.63, 23.33, 13.33, 6.25, 9.3, 12.77, 12.7, 16.07, 14.49, 19.12, 14.29, 14.29]}, {"id": "es", "zh": "生态系统服务", "theme": "--", "n": 17, "early": 3.45, "recent": 8.47, "slope10": 0.104, "impact": 1.68, "series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 6.25, 8.57, 9.68, 7.14, 7.41, 10.0, 10.0, 6.25, 2.33, 0.0, 6.35, 8.93, 10.14, 5.88, 6.49, 6.12]}, {"id": "fauna", "zh": "河岸动物（鸟 / 昆虫）", "theme": "--", "n": 21, "early": 11.72, "recent": 0.85, "slope10": -1.269, "impact": 0.67, "series": [0.0, 0.0, 18.75, 15.79, 13.04, 0.0, 0.0, 3.7, 16.0, 20.0, 22.22, 15.62, 11.43, 12.9, 10.71, 18.52, 13.33, 16.67, 9.38, 4.65, 0.0, 0.0, 0.0, 1.45, 1.47, 1.3, 0.0]}], "co": [{"a": "div", "b": "gw", "n": 11, "lift": 1.06}, {"a": "div", "b": "rs", "n": 10, "lift": 1.22}, {"a": "map", "b": "rs", "n": 14, "lift": 2.55}, {"a": "iso", "b": "wsrc", "n": 15, "lift": 4.18}, {"a": "iso", "b": "sm", "n": 11, "lift": 2.48}, {"a": "iso", "b": "gw", "n": 19, "lift": 2.2}, {"a": "iso", "b": "et", "n": 10, "lift": 1.69}, {"a": "wsrc", "b": "sm", "n": 20, "lift": 3.32}, {"a": "wsrc", "b": "gw", "n": 27, "lift": 2.3}, {"a": "wsrc", "b": "et", "n": 19, "lift": 2.37}, {"a": "wsrc", "b": "phys", "n": 14, "lift": 2.03}, {"a": "wsrc", "b": "climate", "n": 10, "lift": 1.58}, {"a": "wsrc", "b": "drought", "n": 11, "lift": 1.28}, {"a": "pp", "b": "gw", "n": 11, "lift": 1.67}, {"a": "pp", "b": "rs", "n": 12, "lift": 2.3}, {"a": "recruit", "b": "flood", "n": 10, "lift": 2.1}, {"a": "ring", "b": "gw", "n": 14, "lift": 2.02}, {"a": "succ", "b": "rs", "n": 12, "lift": 2.43}, {"a": "succ", "b": "restore", "n": 10, "lift": 2.58}, {"a": "gseq", "b": "gexpr", "n": 17, "lift": 6.24}, {"a": "gexpr", "b": "salt", "n": 12, "lift": 3.22}, {"a": "gexpr", "b": "phys", "n": 12, "lift": 1.74}, {"a": "gexpr", "b": "drought", "n": 14, "lift": 1.63}, {"a": "salt", "b": "gw", "n": 10, "lift": 1.11}, {"a": "sm", "b": "gw", "n": 26, "lift": 1.79}, {"a": "sm", "b": "et", "n": 22, "lift": 2.22}, {"a": "sm", "b": "phys", "n": 17, "lift": 2.0}, {"a": "sm", "b": "climate", "n": 11, "lift": 1.41}, {"a": "sm", "b": "drought", "n": 12, "lift": 1.13}, {"a": "gw", "b": "thr", "n": 10, "lift": 1.52}, {"a": "gw", "b": "ewc", "n": 22, "lift": 1.99}, {"a": "gw", "b": "rs", "n": 27, "lift": 1.2}, {"a": "gw", "b": "et", "n": 27, "lift": 1.39}, {"a": "gw", "b": "phys", "n": 15, "lift": 0.9}, {"a": "gw", "b": "carbon", "n": 14, "lift": 0.99}, {"a": "gw", "b": "climate", "n": 23, "lift": 1.51}, {"a": "gw", "b": "drought", "n": 26, "lift": 1.25}, {"a": "gw", "b": "human", "n": 27, "lift": 1.5}, {"a": "gw", "b": "restore", "n": 21, "lift": 1.19}, {"a": "gw", "b": "flood", "n": 19, "lift": 1.41}, {"a": "ewc", "b": "rs", "n": 11, "lift": 1.25}, {"a": "ewc", "b": "human", "n": 12, "lift": 1.71}, {"a": "ewc", "b": "restore", "n": 15, "lift": 2.18}, {"a": "rs", "b": "ml", "n": 17, "lift": 3.44}, {"a": "rs", "b": "et", "n": 15, "lift": 0.98}, {"a": "rs", "b": "carbon", "n": 11, "lift": 0.98}, {"a": "rs", "b": "climate", "n": 11, "lift": 0.91}, {"a": "rs", "b": "drought", "n": 15, "lift": 0.91}, {"a": "rs", "b": "human", "n": 26, "lift": 1.82}, {"a": "rs", "b": "restore", "n": 22, "lift": 1.57}, {"a": "rs", "b": "flood", "n": 11, "lift": 1.03}, {"a": "ml", "b": "human", "n": 10, "lift": 2.53}, {"a": "et", "b": "phys", "n": 22, "lift": 1.94}, {"a": "et", "b": "carbon", "n": 10, "lift": 1.03}, {"a": "et", "b": "climate", "n": 13, "lift": 1.25}, {"a": "et", "b": "drought", "n": 15, "lift": 1.06}, {"a": "et", "b": "human", "n": 13, "lift": 1.06}, {"a": "phys", "b": "carbon", "n": 12, "lift": 1.45}, {"a": "phys", "b": "climate", "n": 16, "lift": 1.8}, {"a": "phys", "b": "drought", "n": 24, "lift": 1.98}, {"a": "climate", "b": "drought", "n": 23, "lift": 2.06}, {"a": "climate", "b": "human", "n": 14, "lift": 1.45}, {"a": "climate", "b": "restore", "n": 10, "lift": 1.06}, {"a": "drought", "b": "human", "n": 12, "lift": 0.91}, {"a": "drought", "b": "restore", "n": 11, "lift": 0.85}, {"a": "drought", "b": "flood", "n": 11, "lift": 1.11}, {"a": "human", "b": "restore", "n": 22, "lift": 1.97}, {"a": "human", "b": "flood", "n": 12, "lift": 1.4}, {"a": "restore", "b": "es", "n": 12, "lift": 3.28}], "top_kw": [{"k": "populus euphratica", "n": 30, "early": 11.38, "recent": 9.01, "z": -0.58, "impact": 0.71}, {"k": "evapotranspiration", "n": 25, "early": 13.01, "recent": 5.41, "z": -1.89, "impact": 0.74}, {"k": "tarim river", "n": 16, "early": 5.69, "recent": 4.5, "z": -0.38, "impact": 0.91}, {"k": "remote sensing", "n": 15, "early": 6.5, "recent": 4.5, "z": -0.63, "impact": 1.33}, {"k": "riparian", "n": 14, "early": 8.94, "recent": 0.9, "z": -2.3, "impact": 0.79}, {"k": "populus", "n": 14, "early": 6.5, "recent": 3.6, "z": -0.94, "impact": 1.41}, {"k": "ndvi", "n": 13, "early": 4.88, "recent": 4.5, "z": -0.12, "impact": 0.71}, {"k": "groundwater depth", "n": 12, "early": 0.81, "recent": 8.11, "z": 2.28, "impact": 0.8}, {"k": "eddy covariance", "n": 12, "early": 7.32, "recent": 0.9, "z": -2.04, "impact": 1.04}, {"k": "climate change", "n": 11, "early": 4.07, "recent": 5.41, "z": 0.48, "impact": 0.99}, {"k": "riparian vegetation", "n": 10, "early": 2.44, "recent": 4.5, "z": 0.83, "impact": 0.83}, {"k": "groundwater", "n": 10, "early": 2.44, "recent": 3.6, "z": 0.5, "impact": 1.03}, {"k": "drought", "n": 10, "early": 4.88, "recent": 3.6, "z": -0.44, "impact": 1.31}, {"k": "restoration", "n": 10, "early": 4.07, "recent": 3.6, "z": -0.16, "impact": 1.14}, {"k": "arid region", "n": 9, "early": 3.25, "recent": 2.7, "z": -0.21, "impact": 0.62}, {"k": "stable isotope", "n": 9, "early": 0.81, "recent": 5.41, "z": 1.76, "impact": 0.59}, {"k": "transpiration", "n": 9, "early": 4.88, "recent": 1.8, "z": -1.17, "impact": 0.7}, {"k": "ecohydrology", "n": 8, "early": 3.25, "recent": 2.7, "z": -0.21, "impact": 1.43}, {"k": "poplar", "n": 8, "early": 0.81, "recent": 2.7, "z": 0.98, "impact": 1.06}], "rising_kw": [{"k": "groundwater depth", "n": 12, "early": 0.81, "recent": 8.11, "z": 2.28, "impact": 0.8}, {"k": "stable isotope", "n": 9, "early": 0.81, "recent": 5.41, "z": 1.76, "impact": 0.59}], "falling_kw": [{"k": "eddy covariance", "n": 12, "early": 7.32, "recent": 0.9, "z": -2.04, "impact": 1.04}, {"k": "evapotranspiration", "n": 25, "early": 13.01, "recent": 5.41, "z": -1.89, "impact": 0.74}], "emerging_kw": [], "topics": [{"k": 0, "label": "遥感与植被动态", "words": ["data", "accuracy", "using", "remote sensing", "remote", "sensing", "model", "models", "mapping", "method", "landsat", "used", "error", "resolution"], "share": [14.26, 7.61, 0.0, 1.66, 1.57, 17.0, 3.07, 0.0, 2.53, 9.76, 1.71, 4.8, 8.56, 1.23, 6.88, 5.76, 15.54, 5.21, 3.72, 11.67, 8.91, 1.15, 5.92, 9.49, 11.35, 5.83, 2.57], "n": 20, "impact": 0.91, "slope10": -0.025}, {"k": 1, "label": "盐分与盐胁迫", "words": ["stress", "salt", "tolerance", "salt stress", "poplar", "gene", "transgenic", "drought", "expression", "plants", "salt tolerance", "salinity", "adaptation", "protein"], "share": [0.85, 7.35, 1.13, 2.6, 5.69, 14.61, 16.7, 16.92, 11.92, 6.75, 27.87, 5.87, 7.81, 15.1, 1.11, 17.2, 7.09, 3.89, 14.87, 9.54, 15.75, 15.2, 1.75, 9.94, 6.76, 14.03, 6.69], "n": 32, "impact": 1.64, "slope10": -0.154}, {"k": 2, "label": "黑河等内陆河流域水文", "words": ["basin", "river basin", "heihe", "heihe river", "moisture", "variations", "inland", "model", "china", "surface", "inland river", "soil moisture", "alpine", "typical"], "share": [5.22, 7.15, 1.15, 0.98, 0.33, 1.19, 5.53, 6.44, 3.07, 5.78, 4.12, 1.88, 4.44, 5.03, 11.52, 3.82, 3.62, 6.79, 12.25, 26.32, 6.74, 11.55, 7.06, 3.12, 8.36, 3.6, 3.6], "n": 17, "impact": 0.73, "slope10": -1.178}, {"k": 3, "label": "地下水–植被关系与用水来源", "words": ["groundwater", "delta", "soil water", "depth", "water use", "soil", "stable", "sources", "water sources", "use", "isotope", "source", "groundwater depth", "water source"], "share": [7.65, 0.8, 9.11, 2.72, 2.83, 2.09, 7.45, 6.88, 10.08, 6.39, 2.98, 8.93, 1.85, 3.82, 11.58, 6.97, 18.08, 8.0, 5.57, 2.44, 6.02, 12.88, 16.18, 8.4, 5.92, 5.58, 10.14], "n": 28, "impact": 1.02, "slope10": 0.286}, {"k": 4, "label": "土壤微生物与养分", "words": ["organic", "organic carbon", "carbon", "soil", "nitrogen", "microbial", "communities", "community", "ramosissima", "higher", "effect", "tamarix ramosissima", "significantly", "content"], "share": [2.53, 0.05, 3.17, 2.42, 8.3, 2.22, 2.68, 2.52, 5.63, 9.4, 13.4, 10.15, 12.41, 5.23, 2.18, 5.22, 3.79, 3.64, 0.84, 8.34, 7.0, 4.73, 8.48, 5.91, 7.81, 11.75, 7.4], "n": 23, "impact": 0.96, "slope10": 0.655}, {"k": 5, "label": "物种多样性与群落结构", "words": ["diversity", "richness", "species richness", "community", "composition", "bird", "habitat", "abundance", "variables", "usa", "communities", "sites", "sonoran", "sonoran desert"], "share": [8.59, 31.97, 18.42, 22.07, 20.02, 2.62, 23.37, 13.78, 19.39, 8.11, 1.11, 18.0, 15.0, 12.2, 1.01, 10.62, 15.65, 15.46, 14.44, 6.82, 2.78, 4.3, 7.0, 3.61, 5.24, 5.14, 3.9], "n": 30, "impact": 0.74, "slope10": -1.042}, {"k": 6, "label": "塔里木河下游生态输水与植被恢复", "words": ["tarim", "tarim river", "ecological water", "lower", "ecological", "lower tarim", "desert riparian", "groundwater", "forests", "china", "conveyance", "water conveyance", "reaches tarim", "restoration"], "share": [0.28, 0.96, 2.63, 3.34, 10.63, 0.0, 4.16, 3.9, 8.41, 12.27, 8.67, 15.07, 2.9, 4.28, 10.95, 10.52, 2.19, 12.94, 11.14, 5.26, 11.38, 6.02, 8.97, 16.82, 20.63, 9.41, 7.17], "n": 35, "impact": 0.87, "slope10": 0.194}, {"k": 7, "label": "蒸散发与生态水文", "words": ["sap", "sap flow", "flow", "transpiration", "conductance", "stomatal", "season", "sap flux", "growing season", "stem", "nighttime", "growing", "leaf", "flux"], "share": [12.1, 12.87, 3.78, 8.15, 2.23, 6.29, 12.86, 11.13, 4.63, 10.98, 16.86, 2.34, 2.37, 6.51, 2.55, 3.85, 4.79, 11.87, 4.49, 4.82, 11.68, 7.93, 8.35, 5.18, 1.94, 9.23, 13.94], "n": 24, "impact": 0.62, "slope10": 0.111}, {"k": 8, "label": "遗传、基因与分子", "words": ["euphratica", "populus euphratica", "genes", "genome", "genetic", "evolution", "poplar", "gene", "desert", "tree", "divergence", "leaves", "expression", "poplar populus"], "share": [0.0, 0.0, 4.33, 2.9, 3.79, 14.07, 2.15, 12.22, 17.04, 7.75, 9.3, 5.76, 8.49, 13.58, 7.02, 7.55, 12.37, 14.13, 15.22, 3.26, 13.96, 14.06, 6.59, 11.21, 11.08, 8.97, 10.19], "n": 28, "impact": 0.85, "slope10": -0.338}, {"k": 9, "label": "柽柳与外来入侵", "words": ["tamarix", "native", "saltcedar", "colorado", "invasive", "colorado river", "flows", "salix", "cottonwood", "fremontii", "leaf", "trees", "flood", "spp"], "share": [16.16, 20.19, 41.45, 28.14, 26.15, 26.39, 4.04, 15.46, 7.16, 12.86, 6.01, 9.13, 10.59, 10.34, 18.02, 10.0, 1.64, 4.96, 8.19, 3.76, 5.06, 2.65, 2.86, 6.52, 2.26, 3.31, 2.23], "n": 26, "impact": 1.03, "slope10": -0.374}, {"k": 10, "label": "涡度通量与碳水交换", "words": ["fluxes", "eddy", "covariance", "eddy covariance", "woodland", "dioxide", "carbon dioxide", "carbon", "evapotranspiration", "mesquite", "ecosystem", "prosopis velutina", "velutina", "prosopis"], "share": [27.54, 11.04, 3.08, 18.21, 18.4, 12.87, 13.0, 2.82, 4.98, 8.1, 4.67, 9.01, 10.17, 11.11, 23.7, 5.92, 2.92, 8.19, 2.16, 5.03, 0.52, 9.12, 3.66, 3.43, 5.74, 1.23, 1.05], "n": 20, "impact": 0.89, "slope10": -0.388}, {"k": 11, "label": "气候变化、土地利用与生态管理", "words": ["change", "climate", "ndvi", "land", "ecological", "climate change", "changes", "management", "ecosystem", "restoration", "regions", "groundwater", "drought", "degradation"], "share": [4.82, 0.0, 11.74, 6.82, 0.07, 0.64, 5.0, 7.93, 5.16, 1.85, 3.3, 9.06, 15.42, 11.57, 3.48, 12.57, 12.31, 4.92, 7.11, 12.75, 10.19, 10.41, 23.19, 16.36, 12.92, 21.91, 31.11], "n": 47, "impact": 1.28, "slope10": 2.251}], "gaps": [{"theme": "05", "name": "水分 × 盐分的联合阈值", "n": 0, "recent": 0}, {"theme": "05", "name": "群落层面的阈值（多样性、组成、更新、稳定性）", "n": 7, "recent": 4}, {"theme": "05", "name": "地下水位阈值（参照）", "n": 10, "recent": 6}, {"theme": "04", "name": "塔里木河的种群遗传 / 局地适应", "n": 0, "recent": 0}, {"theme": "04", "name": "胡杨的种群遗传 / 局地适应", "n": 7, "recent": 2}, {"theme": "04", "name": "基因组测序 × 种群遗传结构", "n": 6, "recent": 2}, {"theme": "04", "name": "基因组测序 × 基因表达（参照）", "n": 22, "recent": 9}, {"theme": "02", "name": "稳定同位素 × 生态位 / 竞争 / 共存", "n": 3, "recent": 2}, {"theme": "02", "name": "种间关联 / 相互作用网络", "n": 8, "recent": 7}, {"theme": "03", "name": "点格局 × 龄级 / 径级", "n": 1, "recent": 0}, {"theme": "03", "name": "个体基 / 种群动态模型", "n": 2, "recent": 1}, {"theme": "03", "name": "更新 / 幼苗 × 盐分", "n": 6, "recent": 2}, {"theme": "01", "name": "高光谱 × 群落 / 多样性", "n": 2, "recent": 1}, {"theme": "01", "name": "功能多样性 × 环境梯度 / 排序", "n": 1, "recent": 1}, {"theme": "分区", "name": "塔里木河上、中游或全干流", "n": 9, "recent": 5}, {"theme": "分区", "name": "塔里木河下游（参照）", "n": 23, "recent": 10}], "regions": [{"name": "塔里木河", "n": 55, "early": 11.03, "recent": 25.42, "slope10": 1.075, "impact": 1.03}, {"name": "黑河 / 额济纳", "n": 25, "early": 5.52, "recent": 4.24, "slope10": -2.586, "impact": 0.66}, {"name": "石羊河 / 民勤", "n": 1, "early": 0.0, "recent": 0.85, "slope10": 0.022, "impact": 0.69}, {"name": "准噶尔 / 艾比湖 / 玛纳斯", "n": 4, "early": 0.0, "recent": 2.54, "slope10": 0.287, "impact": 0.49}, {"name": "其他中国西北", "n": 4, "early": 1.38, "recent": 1.69, "slope10": 0.356, "impact": 0.37}, {"name": "美国西南（科罗拉多河、圣佩德罗河等）", "n": 61, "early": 33.1, "recent": 5.93, "slope10": -0.631, "impact": 1.11}, {"name": "澳大利亚", "n": 7, "early": 2.07, "recent": 2.54, "slope10": -0.336, "impact": 0.99}, {"name": "中亚 / 咸海", "n": 20, "early": 7.59, "recent": 4.24, "slope10": -0.122, "impact": 0.81}, {"name": "中东 / 伊朗", "n": 8, "early": 3.45, "recent": 0.85, "slope10": -0.186, "impact": 0.75}, {"name": "非洲", "n": 8, "early": 4.14, "recent": 0.85, "slope10": 0.017, "impact": 1.22}, {"name": "南美 / 墨西哥", "n": 12, "early": 6.9, "recent": 1.69, "slope10": 0.265, "impact": 0.81}], "species": [{"name": "胡杨", "n": 114, "early": 28.28, "recent": 35.59, "slope10": -0.264, "impact": 0.96}, {"name": "灰杨", "n": 1, "early": 0.0, "recent": 0.0, "slope10": -0.386, "impact": 1.91}, {"name": "柽柳属", "n": 64, "early": 26.9, "recent": 12.71, "slope10": 0.152, "impact": 1.23}, {"name": "三角叶杨 / 柳（美国）", "n": 35, "early": 17.93, "recent": 5.93, "slope10": 0.528, "impact": 0.89}, {"name": "牧豆树", "n": 16, "early": 10.34, "recent": 0.85, "slope10": 0.108, "impact": 0.95}, {"name": "梭梭 / 骆驼刺 / 白刺等荒漠灌木", "n": 12, "early": 0.69, "recent": 7.63, "slope10": 1.152, "impact": 0.65}], "countries": {"CN": [11.1, 0.0, 0.0, 11.1, 16.7, 12.5, 27.3, 50.0, 37.5, 22.2, 62.5, 30.0, 21.4, 36.4, 66.7, 45.5, 30.0, 66.7, 72.7, 66.7, 70.0, 80.0, 75.0, 69.2, 78.6, 74.1, 81.8], "US": [100.0, 66.7, 100.0, 88.9, 83.3, 62.5, 45.5, 37.5, 50.0, 44.4, 12.5, 60.0, 50.0, 63.6, 50.0, 36.4, 50.0, 33.3, 18.2, 25.0, 30.0, 53.3, 21.4, 30.8, 10.7, 14.8, 4.5]}, "top_countries": [["China", 181], ["USA", 122], ["Germany", 27], ["Australia", 22], ["Spain", 17], ["UK", 13], ["Canada", 11], ["France", 8], ["Finland", 8], ["Mexico", 7], ["Sweden", 6], ["Iran", 5]], "journals": [{"name": "Journal Of Hydrology", "n": 37, "recent": 16}, {"name": "Agricultural And Forest Meteorology", "n": 37, "recent": 9}, {"name": "Ecological Indicators", "n": 34, "recent": 24}, {"name": "Plant Cell And Environment", "n": 15, "recent": 4}, {"name": "Catena", "n": 14, "recent": 9}, {"name": "Remote Sensing Of Environment", "n": 14, "recent": 3}, {"name": "Journal Of Experimental Botany", "n": 10, "recent": 1}, {"name": "Agricultural Water Management", "n": 9, "recent": 7}, {"name": "Global Change Biology", "n": 9, "recent": 3}, {"name": "Industrial Crops And Products", "n": 8, "recent": 7}, {"name": "Journal Of Integrative Plant Biology", "n": 7, "recent": 0}, {"name": "Landscape And Urban Planning", "n": 7, "recent": 0}, {"name": "Hydrology And Earth System Sciences", "n": 7, "recent": 0}, {"name": "Journal Of Geographical Sciences", "n": 6, "recent": 2}, {"name": "New Phytologist", "n": 6, "recent": 2}, {"name": "Plant Physiology", "n": 6, "recent": 1}, {"name": "Conservation Biology", "n": 5, "recent": 0}, {"name": "International Journal Of Applied Earth Observation And Geoinformation", "n": 4, "recent": 2}, {"name": "Ecological Informatics", "n": 4, "recent": 2}, {"name": "Journal Of Ecology", "n": 4, "recent": 2}], "wcs": [["Environmental Sciences", 76], ["Water Resources", 69], ["Plant Sciences", 65], ["Geosciences, Multidisciplinary", 64], ["Agronomy", 56], ["Biodiversity Conservation", 51], ["Ecology", 50], ["Forestry", 42], ["Meteorology & Atmospheric Sciences", 38], ["Engineering, Civil", 37], ["Remote Sensing", 23], ["Soil Science", 22]], "top_cited_recent": [{"t": "Spatiotemporal origin of soil water taken up by vegetation", "y": 2021, "c": 331, "j": "Nature", "doi": "10.1038/s41586-021-03958-6"}, {"t": "Impact of water supply on the restoration of the severely damaged riparian plants along the Tarim River in Xinjiang, Northwest China", "y": 2024, "c": 44, "j": "Ecological Indicators", "doi": "10.1016/j.ecolind.2024.111570"}, {"t": "Responsese of microbial communities and metabolic profiles to the rhizosphere of Tamarix ramosissima in soils contaminated by multiple heavy metals", "y": 2022, "c": 89, "j": "Journal Of Hazardous Materials", "doi": "10.1016/j.jhazmat.2022.129469"}, {"t": "\"Fertile islands\" beneath three desert vegetation on soil phosphorus fractions, enzymatic activities, and microbial biomass in the desert-oasis transition zone", "y": 2022, "c": 74, "j": "Catena", "doi": "10.1016/j.catena.2022.106090"}, {"t": "Whether the ecological benefits will continue to increase as usual and improve under the background of continuous ecological water delivery?- Taking the Lower Tarim River in China as an example", "y": 2024, "c": 23, "j": "Ecological Indicators", "doi": "10.1016/j.ecolind.2024.111733"}, {"t": "Climate change may accelerate the decline of desert riparian forest in the lower Tarim River, Northwestern China: Evidence from tree-rings of Populus euphratica", "y": 2020, "c": 72, "j": "Ecological Indicators", "doi": "10.1016/j.ecolind.2019.105997"}, {"t": "Improved genome assembly provides new insights into genome evolution in a desert poplar (Populus euphratica)", "y": 2020, "c": 72, "j": "Molecular Ecology Resources", "doi": "10.1111/1755-0998.13142"}, {"t": "Multi-omics analysis reveals spatiotemporal regulation and function of heteromorphic leaves in Populus", "y": 2023, "c": 33, "j": "Plant Physiology", "doi": "10.1093/plphys/kiad063"}, {"t": "Genome-wide identification of poplar GSTU gene family and its PtrGSTU23 and PtrGSTU40 to improve salt tolerance in poplar", "y": 2024, "c": 19, "j": "Industrial Crops And Products", "doi": "10.1016/j.indcrop.2023.117945"}, {"t": "Hydrologic connectivity drives extremes and high variability in vegetation productivity across Australian arid and semi-arid ecosystems", "y": 2022, "c": 40, "j": "Remote Sensing Of Environment", "doi": "10.1016/j.rse.2022.112937"}, {"t": "A river runs through it: Robust automated mapping of riparian woodlands and land surface phenology across dryland regions", "y": 2024, "c": 16, "j": "Remote Sensing Of Environment", "doi": "10.1016/j.rse.2024.114056"}, {"t": "Local groundwater decline exacerbates response of dryland riparian woodlands to climatic drought", "y": 2022, "c": 37, "j": "Global Change Biology", "doi": "10.1111/gcb.16376"}], "compare": [{"zh": "物种多样性", "a_e": 14.93, "a_r": 17.59, "ad": 2.66, "b_e": 11.72, "b_r": 14.41, "bd": 2.69, "agree": true}, {"zh": "群落组成 / 群落类型", "a_e": 13.15, "a_r": 12.81, "ad": -0.34, "b_e": 10.34, "b_r": 8.47, "bd": -1.87, "agree": true}, {"zh": "植被制图 / GIS / 分布模型", "a_e": 3.99, "a_r": 7.41, "ad": 3.42, "b_e": 4.14, "b_r": 10.17, "bd": 6.03, "agree": true}, {"zh": "稳定同位素", "a_e": 5.34, "a_r": 9.42, "ad": 4.08, "b_e": 6.9, "b_r": 11.02, "bd": 4.12, "agree": true}, {"zh": "水分来源 / 用水策略", "a_e": 7.04, "a_r": 11.18, "ad": 4.14, "b_e": 11.72, "b_r": 15.25, "bd": 3.53, "agree": true}, {"zh": "点格局 / 空间格局", "a_e": 4.33, "a_r": 7.29, "ad": 2.96, "b_e": 6.9, "b_r": 8.47, "bd": 1.57, "agree": true}, {"zh": "更新 / 幼苗 / 种子", "a_e": 19.93, "a_r": 13.69, "ad": -6.24, "b_e": 13.79, "b_r": 11.02, "bd": -2.77, "agree": true}, {"zh": "树轮", "a_e": 4.33, "a_r": 6.66, "ad": 2.33, "b_e": 2.76, "b_r": 11.02, "bd": 8.26, "agree": true}, {"zh": "演替 / 群落动态", "a_e": 5.34, "a_r": 6.53, "ad": 1.19, "b_e": 4.83, "b_r": 9.32, "bd": 4.49, "agree": true}, {"zh": "高通量测序 / SNP / 基因组", "a_e": 3.82, "a_r": 9.8, "ad": 5.98, "b_e": 6.21, "b_r": 7.63, "bd": 1.42, "agree": true}, {"zh": "基因表达 / 抗逆基因", "a_e": 10.18, "a_r": 15.83, "ad": 5.65, "b_e": 12.41, "b_r": 11.86, "bd": -0.55, "agree": false}, {"zh": "土壤盐分 / 盐胁迫", "a_e": 17.56, "a_r": 16.58, "ad": -0.98, "b_e": 15.17, "b_r": 12.71, "bd": -2.46, "agree": true}, {"zh": "土壤水分", "a_e": 12.04, "a_r": 17.59, "ad": 5.55, "b_e": 13.79, "b_r": 15.25, "bd": 1.46, "agree": true}, {"zh": "地下水位 / 埋深", "a_e": 24.68, "a_r": 25.13, "ad": 0.45, "b_e": 29.66, "b_r": 38.98, "bd": 9.32, "agree": true}, {"zh": "阈值 / 临界 / 分段回归", "a_e": 4.16, "a_r": 4.77, "ad": 0.61, "b_e": 6.21, "b_r": 11.02, "bd": 4.81, "agree": true}, {"zh": "驱动因子 / 相对贡献", "a_e": 2.8, "a_r": 6.41, "ad": 3.61, "b_e": 4.14, "b_r": 11.02, "bd": 6.88, "agree": true}, {"zh": "生态输水 / 环境流量", "a_e": 5.94, "a_r": 9.8, "ad": 3.86, "b_e": 3.45, "b_r": 18.64, "bd": 15.19, "agree": true}, {"zh": "遥感（卫星 / 无人机）", "a_e": 11.45, "a_r": 18.34, "ad": 6.89, "b_e": 21.38, "b_r": 30.51, "bd": 9.13, "agree": true}, {"zh": "蒸散发 / 蒸腾 / 液流", "a_e": 16.12, "a_r": 15.33, "ad": -0.79, "b_e": 31.72, "b_r": 19.49, "bd": -12.23, "agree": true}, {"zh": "水力与光合生理", "a_e": 16.12, "a_r": 18.22, "ad": 2.1, "b_e": 23.45, "b_r": 16.1, "bd": -7.35, "agree": false}, {"zh": "碳 / 生物量 / 生产力", "a_e": 15.1, "a_r": 16.33, "ad": 1.23, "b_e": 13.1, "b_r": 16.95, "bd": 3.85, "agree": true}, {"zh": "土壤养分与微生物", "a_e": 12.21, "a_r": 16.83, "ad": 4.62, "b_e": 11.03, "b_r": 17.8, "bd": 6.77, "agree": true}, {"zh": "气候变化", "a_e": 5.68, "a_r": 17.59, "ad": 11.91, "b_e": 6.9, "b_r": 21.19, "bd": 14.29, "agree": true}, {"zh": "干旱胁迫", "a_e": 20.1, "a_r": 26.88, "ad": 6.78, "b_e": 21.38, "b_r": 26.27, "bd": 4.89, "agree": true}, {"zh": "人类活动 / 土地利用", "a_e": 11.2, "a_r": 15.7, "ad": 4.5, "b_e": 13.1, "b_r": 27.97, "bd": 14.87, "agree": true}, {"zh": "生态恢复", "a_e": 16.62, "a_r": 24.62, "ad": 8.0, "b_e": 15.86, "b_r": 27.97, "bd": 12.11, "agree": true}, {"zh": "外来入侵", "a_e": 19.51, "a_r": 7.04, "ad": -12.47, "b_e": 14.48, "b_r": 3.39, "bd": -11.09, "agree": true}, {"zh": "洪水 / 水文情势", "a_e": 23.66, "a_r": 12.69, "ad": -10.97, "b_e": 20.69, "b_r": 14.41, "bd": -6.28, "agree": true}, {"zh": "河岸动物（鸟 / 昆虫）", "a_e": 12.47, "a_r": 5.53, "ad": -6.94, "b_e": 11.72, "b_r": 0.85, "bd": -10.87, "agree": true}], "compare_meta": {"title": "1 区 TOP 期刊与全部期刊对照", "a": "全部期刊", "b": "1 区 TOP", "lead": "同一批术语在全部期刊和 1 区 TOP 期刊里的变化方向：", "after": "方向相反的术语说明：顶刊里的走势和整个领域不同，值得留意。", "caveat": "只列在 1 区 TOP 期刊里有 20 篇以上的术语；两边时段相同（2000–16 对 2022–26），但 TOP 子集样本小，一两篇论文就能改变方向。"}, "variant": {"self": "1 区 TOP 期刊", "other": "全部期刊", "other_note": "大论文/00_研究框架/领域趋势分析（全部期刊）.md", "other_file": "all.html"}};
+const $ = s => document.querySelector(s);
+const NS = 'http://www.w3.org/2000/svg';
+const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const txt = (p, x, y, s, a = {}) => { const t = el('text', {x, y, ...a}, p); t.textContent = s; return t; };
+const H = new URLSearchParams(location.hash.slice(1));
+const Y = D.meta.years, EA = D.meta.early, RE = D.meta.recent;
+const pct = v => (Math.round(v * 10) / 10).toFixed(1) + '%';
+const sgn = (v, d = 1) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(d);
+const T = D.terms, TH = D.theme_names, JF = D.meta.journal_filter, V = D.variant;
+const isMine = t => t.theme !== '--';
+const EARLY_L = `${EA[0]}–${String(EA[1]).slice(2)}`, RECENT_L = `${RE[0]}–${String(RE[1]).slice(2)}`;
+const KW_ZH = {'arid region':'干旱区','climate change':'气候变化','colorado river':'科罗拉多河','cottonwood':'三角叶杨','desert plants':'荒漠植物','desert riparian forest':'荒漠河岸林','dioecy':'雌雄异株','disturbance':'干扰','drought':'干旱','drought stress':'干旱胁迫','dryland':'旱地','ecohydrology':'生态水文','ecological restoration':'生态恢复','ecological water conveyance':'生态输水','environmental factors':'环境因子','evapotranspiration':'蒸散发','exotic species':'外来种','groundwater':'地下水','groundwater depth':'地下水埋深','heteromorphic leaves':'异形叶','heterophylly':'异形叶性','hydrology':'水文','invasive species':'入侵种','machine learning':'机器学习','modis':'MODIS','nacl':'NaCl','nacl stress':'NaCl 胁迫','ndvi':'NDVI','photosynthesis':'光合作用','phreatophytes':'潜水植物','poplar':'杨树','populus':'杨属','populus euphratica':'胡杨','populus fremontii':'弗氏三角叶杨','populus pruinosa':'灰杨','random forest':'随机森林','remote sensing':'遥感','restoration':'恢复','riparian':'河岸','riparian ecosystems':'河岸生态系统','riparian forest':'河岸林','riparian vegetation':'河岸植被','river':'河流','ros':'活性氧','salinity':'盐分','salix':'柳属','salix gooddingii':'古丁氏柳','salt stress':'盐胁迫','sap flow':'液流','semiarid':'半干旱','soil organic carbon':'土壤有机碳','sonoran desert':'索诺拉沙漠','species diversity':'物种多样性','species richness':'物种丰富度','stable isotope':'稳定同位素','tamarix':'柽柳属','tamarix chinensis':'中国柽柳','tamarix ramosissima':'多枝柽柳','tarim basin':'塔里木盆地','tarim river':'塔里木河','transcriptome':'转录组','transpiration':'蒸腾','vegetation':'植被','water source':'水分来源','water use':'水分利用','wetlands':'湿地'};
+const kwz = k => KW_ZH[k] || '';
+
+/* ---------- tooltip ---------- */
+const tip = $('#tip');
+function showTip(e, rows){
+  tip.replaceChildren();
+  for (const r of rows){
+    const d = document.createElement('div');
+    if (r.key){ const k = document.createElement('span'); k.className = 'key'; k.style.background = r.key; d.appendChild(k); }
+    if (r.v !== undefined){ const b = document.createElement('b'); b.textContent = r.v; d.appendChild(b); d.appendChild(document.createTextNode(' ')); }
+    const s = document.createElement('span'); s.className = r.v !== undefined ? 'k' : ''; s.textContent = r.t; d.appendChild(s);
+    tip.appendChild(d);
+  }
+  tip.style.display = 'block';
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.min(e.clientX + 14, innerWidth - w - 8) + 'px';
+  tip.style.top = (e.clientY + 16 + h > innerHeight ? e.clientY - h - 12 : e.clientY + 16) + 'px';
+}
+const hideTip = () => tip.style.display = 'none';
+const W = svg => svg.getBoundingClientRect().width || 600;
+const hover = (g, rows) => { g.addEventListener('pointermove', e => showTip(e, rows())); g.addEventListener('pointerleave', hideTip); };
+// a small blue square before a label marks "yours"; placed from the measured label width
+const markLabel = (g, lab, y) => { const bb = lab.getBBox(); el('rect', {x:bb.x - 12, y:y - 4, width:8, height:8, rx:2, fill:'var(--series-1)'}, g); lab.setAttribute('style', 'font-weight:600'); };
+
+/* ---------- KPIs ---------- */
+const sum = (a, f = x => x) => a.reduce((s, x) => s + f(x), 0);
+const iy = y => Y.indexOf(y);
+const periodShare = (arr, a, b) => { let s = 0, n = 0; for (let i = iy(a); i <= iy(b); i++){ s += arr[i] * D.n_year[i]; n += D.n_year[i]; } return s / n; };
+const cnE = periodShare(D.countries.CN, ...EA), cnR = periodShare(D.countries.CN, ...RE);
+const usE = periodShare(D.countries.US, ...EA), usR = periodShare(D.countries.US, ...RE);
+const nE = sum(D.n_year.slice(iy(EA[0]), iy(EA[1]) + 1)) / (EA[1] - EA[0] + 1), nR = sum(D.n_year.slice(iy(RE[0]), iy(RE[1]) + 1)) / (RE[1] - RE[0] + 1);
+$('#sub').textContent = `数据：Web of Science 核心合集，${Y[0]}–${Y.at(-1)} 年期刊论文与综述；检索 ${D.meta.records.toLocaleString()} 篇，` + (JF ? `只保留「${JF.name}」表中 ${JF.n.toLocaleString()} 种期刊上的植物研究，共 ${D.meta.corpus.toLocaleString()} 篇` : `去掉植物以外的研究后 ${D.meta.corpus.toLocaleString()} 篇`) + ` · 早期 = ${EA[0]}–${EA[1]}，近期 = ${RE[0]}–${RE[1]} · 分析日期 2026-12-10`;
+$('#kpis').innerHTML = [
+  [D.meta.corpus.toLocaleString(), JF ? `篇发表在 1 区 TOP 期刊（${Y[0]}–${Y.at(-1)}）` : `篇相关论文（${Y[0]}–${Y.at(-1)}）`],
+  [`${Math.round(nE)} → ${Math.round(nR)}`, `年均发文：${EARLY_L} → ${RECENT_L}`],
+  [`${pct(cnE)} → ${pct(cnR)}`, '有中国作者的论文占比'],
+  [`${pct(usE)} → ${pct(usR)}`, '有美国作者的论文占比'],
+].map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+if (JF){
+  const sn = $('#smalln'); sn.style.display = 'block';
+  sn.textContent = `注意：这一版只有 ${D.meta.corpus} 篇，每年 ${Math.min(...D.n_year)}–${Math.max(...D.n_year)} 篇，早期和近期各一百多篇。少于 30 篇的术语在图中灰显，它们的升降很容易受一两篇论文影响，只能看个大概。本领域不少核心期刊（如 Journal of Arid Environments、Ecohydrology、Forest Ecology and Management、Science of the Total Environment、Water Resources Research）不在这份表里，所以这一版反映的是"进入这份 1 区 TOP 表的期刊发了什么"，不是整个领域。`;
+}
+if (V){
+  const b = $('#other'); b.textContent = `切换到${V.other}版本 →`;
+  b.onclick = () => { if (EMBED) post({type:'research-interactive:open', path:V.other_note}); else location.href = V.other_file; };
+} else $('#other').style.display = 'none';
+
+/* ---------- annual output ---------- */
+function drawOut(){
+  const svg = $('#c-out'); svg.replaceChildren();
+  const w = W(svg), h = 230, m = {l:36, r:8, t:14, b:24}, iw = w - m.l - m.r, ih = h - m.t - m.b;
+  const stepY = Math.max(...D.n_year) > 100 ? 50 : 10, max = Math.ceil(Math.max(...D.n_year) / stepY) * stepY, bw = iw / Y.length;
+  for (let v = 0; v <= max; v += stepY){ const y = m.t + ih - v / max * ih; el('line', {x1:m.l, x2:w - m.r, y1:y, y2:y, class:'gr'}, svg); txt(svg, m.l - 6, y + 4, v, {'text-anchor':'end'}); }
+  Y.forEach((yr, i) => {
+    const v = D.n_year[i], bh = v / max * ih, x = m.l + i * bw + 1, y = m.t + ih - bh;
+    const r = el('path', {class:'bar', d:`M${x},${m.t + ih} V${y + 4} Q${x},${y} ${x + 4},${y} H${x + bw - 6} Q${x + bw - 2},${y} ${x + bw - 2},${y + 4} V${m.t + ih} Z`}, svg);
+    const hit = el('rect', {x:m.l + i * bw, y:m.t, width:bw, height:ih, fill:'transparent'}, svg);
+    hit.addEventListener('pointermove', e => { r.classList.add('hl'); showTip(e, [{v:v, t:'篇'}, {t:String(yr)}]); });
+    hit.addEventListener('pointerleave', () => { r.classList.remove('hl'); hideTip(); });
+    if (yr % 5 === 0) txt(svg, m.l + i * bw + bw / 2, h - 6, yr, {'text-anchor':'middle'});
+  });
+  txt(svg, m.l + (Y.length - .5) * bw, m.t + ih - D.n_year.at(-1) / max * ih - 6, D.n_year.at(-1), {'text-anchor':'middle', class:'lbl'});
+}
+function lineChart(svg, series, opts){
+  svg.replaceChildren();
+  const w = W(svg), h = +svg.getAttribute('height'), m = {l:36, r:opts.rpad ?? 44, t:12, b:22}, iw = w - m.l - m.r, ih = h - m.t - m.b;
+  const max = opts.max ?? Math.max(1, ...series.flatMap(s => s.v)) * 1.1;
+  const X = i => m.l + i / (Y.length - 1) * iw, V = v => m.t + ih - v / max * ih;
+  const step = max > 40 ? 10 : max > 16 ? 5 : max > 6 ? 2 : max > 2.5 ? 1 : .5;
+  for (let v = 0; v <= max; v += step){ el('line', {x1:m.l, x2:w - m.r, y1:V(v), y2:V(v), class:'gr'}, svg); txt(svg, m.l - 6, V(v) + 4, v + '%', {'text-anchor':'end'}); }
+  Y.forEach((yr, i) => { if (yr % 5 === 0) txt(svg, X(i), h - 4, yr, {'text-anchor':'middle'}); });
+  for (const s of series){
+    el('path', {d:s.v.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${V(v).toFixed(1)}`).join(''), fill:'none', stroke:s.c, 'stroke-width':2, 'stroke-linejoin':'round'}, svg);
+    if (opts.endLabels) txt(svg, X(Y.length - 1) + 6, V(s.v.at(-1)) + 4, s.name, {class:'lbl'});
+  }
+  const cross = el('line', {y1:m.t, y2:m.t + ih, stroke:'var(--neutral-strong)', 'stroke-width':1, opacity:0}, svg);
+  const dots = series.map(s => el('circle', {r:4, fill:s.c, stroke:'var(--surface-1)', 'stroke-width':2, opacity:0}, svg));
+  const hit = el('rect', {x:m.l, y:m.t, width:iw, height:ih, fill:'transparent'}, svg);
+  hit.addEventListener('pointermove', e => {
+    const r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(Y.length - 1, Math.round((e.clientX - r.left - m.l) / iw * (Y.length - 1))));
+    cross.setAttribute('x1', X(i)); cross.setAttribute('x2', X(i)); cross.setAttribute('opacity', 1);
+    dots.forEach((d, k) => { d.setAttribute('cx', X(i)); d.setAttribute('cy', V(series[k].v[i])); d.setAttribute('opacity', 1); });
+    showTip(e, [{t:String(Y[i])}, ...series.map(s => ({key:s.c, v:pct(s.v[i]), t:s.name}))]);
+  });
+  hit.addEventListener('pointerleave', () => { cross.setAttribute('opacity', 0); dots.forEach(d => d.setAttribute('opacity', 0)); hideTip(); });
+}
+const drawCN = () => lineChart($('#c-cn'), [{name:'中国', v:D.countries.CN, c:'var(--series-1)'}, {name:'美国', v:D.countries.US, c:'var(--neutral-strong)'}], {max:80, endLabels:true});
+
+/* ---------- five themes ---------- */
+function spark(svg, v, up, gmax){
+  const w = W(svg), hh = +svg.getAttribute('height'), X = i => i / (Y.length - 1) * w, V = x => hh - 4 - x / gmax * (hh - 18);
+  el('line', {x1:0, x2:w, y1:hh - 4, y2:hh - 4, class:'ax'}, svg);
+  el('path', {d:`M0,${hh - 4} ` + v.map((x, i) => `L${X(i).toFixed(1)},${V(x).toFixed(1)}`).join('') + ` L${w},${hh - 4} Z`, fill:up ? 'var(--up)' : 'var(--down)', opacity:.14}, svg);
+  el('path', {d:v.map((x, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${V(x).toFixed(1)}`).join(''), fill:'none', stroke:up ? 'var(--up)' : 'var(--down)', 'stroke-width':2}, svg);
+  txt(svg, 0, 10, Y[0], {class:'muted', style:'font-size:9.5px'}); txt(svg, w, 10, Y.at(-1), {'text-anchor':'end', class:'muted', style:'font-size:9.5px'});
+  return {w, X, V};
+}
+function drawThemes(){
+  const box = $('#themes'); box.replaceChildren();
+  const gmax = Math.max(...D.themes.flatMap(t => t.series));
+  for (const t of D.themes){
+    const d = document.createElement('div'); d.className = 'th'; d.tabIndex = 0;
+    d.innerHTML = `<div class="id"></div><h4></h4><div class="big"></div><svg height="54"></svg><div class="s"><span>趋势 <b></b></span><span>被引 <b></b></span></div>`;
+    d.querySelector('.id').textContent = '研究内容 ' + t.id;
+    d.querySelector('h4').textContent = t.name;
+    d.querySelector('.big').textContent = `${pct(t.early)} → ${pct(t.recent)}`;
+    const bs = d.querySelectorAll('.s b'); bs[0].textContent = sgn(t.slope10, 2); bs[1].textContent = t.impact.toFixed(2);
+    box.appendChild(d);
+    const svg = d.querySelector('svg');
+    requestAnimationFrame(() => {
+      const {w} = spark(svg, t.series, t.recent >= t.early, gmax);
+      const hit = el('rect', {x:0, y:0, width:w, height:54, fill:'transparent'}, svg);
+      hit.addEventListener('pointermove', e => { const r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(Y.length - 1, Math.round((e.clientX - r.left) / w * (Y.length - 1)))); showTip(e, [{v:pct(t.series[i]), t:'的论文提到该内容'}, {t:`${Y[i]} · ${t.n} 篇（全时段）`}]); });
+      hit.addEventListener('pointerleave', hideTip);
+    });
+    const go = () => { grp = t.id; selTerm = [...T].filter(x => x.theme === t.id).sort((a, b) => b.n - a.n)[0].id; syncTabs(); drawDumb(); drawDetail(); $('#s-terms').scrollIntoView({behavior:'smooth'}); };
+    d.addEventListener('click', go); d.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+  }
+}
+
+/* ---------- term dumbbells ---------- */
+const GROUPS = ['01', '02', '03', '04', '05', '--', 'all'];
+let grp = '05', selTerm = 'thr';
+const grpName = g => g === 'all' ? '全部' : g === '--' ? '领域中的其他方向' : `${g} ${TH[g]}`;
+$('#t-grp').innerHTML = GROUPS.map(g => `<button data-g="${g}">${grpName(g)}</button>`).join('');
+const syncTabs = () => document.querySelectorAll('#t-grp button').forEach(x => x.classList.toggle('on', x.dataset.g === grp));
+syncTabs();
+$('#t-grp').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; grp = b.dataset.g; syncTabs(); drawDumb(); });
+$('#terms-lead').textContent = `每行一个术语：灰点是早期（${EA[0]}–${EA[1]}）提到它的论文占比，彩点是近期（${RE[0]}–${RE[1]}）。蓝色 = 上升，红色 = 下降。按你的五大内容分组；"领域中的其他方向"是不在你论文设计里、但领域内常见的方向。点一行看它逐年的变化。`;
+$('#terms-legend').innerHTML = `<span><i style="background:var(--neutral)"></i>${EA[0]}–${EA[1]}</span><span><i style="background:var(--up)"></i>${RE[0]}–${RE[1]} 上升</span><span><i style="background:var(--down)"></i>${RE[0]}–${RE[1]} 下降</span><span><i class="sq" style="background:var(--series-1)"></i>"全部"里标出你五大内容的术语</span><span>右列：变化（百分点）</span>`;
+function drawDumb(){
+  const svg = $('#c-dumb'); svg.replaceChildren();
+  const rows = T.filter(t => grp === 'all' || t.theme === grp).sort((a, b) => (b.recent - b.early) - (a.recent - a.early));
+  const rh = 22, w = W(svg), m = {l:196, r:50, t:22, b:4}, iw = w - m.l - m.r;
+  const h = m.t + rows.length * rh + m.b; svg.setAttribute('height', h);
+  const mx = Math.max(...rows.map(t => Math.max(t.early, t.recent)));
+  const step = mx > 30 ? 10 : mx > 12 ? 5 : mx > 5 ? 2 : 1, max = Math.ceil(mx / step) * step;
+  const X = v => m.l + v / max * iw;
+  for (let v = 0; v <= max; v += step){ el('line', {x1:X(v), x2:X(v), y1:m.t - 4, y2:h - m.b, class:'gr'}, svg); txt(svg, X(v), m.t - 8, v + '%', {'text-anchor':'middle'}); }
+  rows.forEach((t, i) => {
+    const y = m.t + i * rh + rh / 2, up = t.recent >= t.early, c = up ? 'var(--up)' : 'var(--down)';
+    const g = el('g', {class:'row' + (t.id === selTerm ? ' sel' : ''), tabindex:0}, svg);
+    el('rect', {class:'bg', x:0, y:y - rh / 2, width:w, height:rh, rx:4}, g);
+    const lab = txt(g, m.l - 10, y + 4, t.zh, {'text-anchor':'end', class:t.n < 30 ? 'muted' : 'lbl'});
+    if (grp === 'all' && isMine(t)) markLabel(g, lab, y);
+    el('line', {x1:X(t.early), x2:X(t.recent), y1:y, y2:y, stroke:c, 'stroke-width':2, opacity:.55}, g);
+    el('circle', {cx:X(t.early), cy:y, r:4.5, fill:'var(--neutral)', stroke:'var(--surface-1)', 'stroke-width':2}, g);
+    el('circle', {cx:X(t.recent), cy:y, r:5, fill:c, stroke:'var(--surface-1)', 'stroke-width':2}, g);
+    txt(g, w - 4, y + 4, sgn(t.recent - t.early), {class:'muted', 'text-anchor':'end'});
+    const tipRows = () => [{v:`${pct(t.early)} → ${pct(t.recent)}`, t:t.zh}, {t:`近 10 年斜率 ${sgn(t.slope10, 2)} 个百分点/年`}, {t:`相对被引 ${t.impact.toFixed(2)} · ${t.n} 篇${t.n < 30 ? '（样本少，仅供参考）' : ''}`}];
+    hover(g, tipRows);
+    g.addEventListener('focus', () => { const r = g.getBoundingClientRect(); showTip({clientX:r.left + 200, clientY:r.top}, tipRows()); });
+    g.addEventListener('blur', hideTip);
+    const pick = () => { selTerm = t.id; document.querySelectorAll('#c-dumb .row').forEach(x => x.classList.remove('sel')); g.classList.add('sel'); drawDetail(); };
+    g.addEventListener('click', pick); g.addEventListener('keydown', e => { if (e.key === 'Enter') pick(); });
+  });
+  txt(svg, w - 4, m.t - 8, '变化', {class:'muted', 'text-anchor':'end'});
+}
+function drawDetail(){
+  const t = T.find(x => x.id === selTerm), box = $('#detail');
+  box.innerHTML = `<h3></h3><div class="m"></div><svg id="c-det" height="190"></svg><div class="m" id="det2"></div>`;
+  box.querySelector('h3').textContent = t.zh;
+  box.querySelector('.m').textContent = `${t.theme === '--' ? '领域中的其他方向' : '研究内容 ' + t.theme + ' · ' + TH[t.theme]} · 共 ${t.n} 篇${t.n < 30 ? '（样本少，仅供参考）' : ''}`;
+  lineChart($('#c-det'), [{name:t.zh, v:t.series, c:'var(--series-1)'}], {rpad:12});
+  const partners = D.co.filter(c => c.a === t.id || c.b === t.id).map(c => ({o:c.a === t.id ? c.b : c.a, lift:c.lift, n:c.n})).sort((a, b) => b.lift - a.lift).slice(0, 6);
+  $('#det2').textContent = partners.length ? '最常一起出现（2012 年以来，提升度 = 实际共现 ÷ 随机期望）：' + partners.map(p => `${T.find(x => x.id === p.o).zh} ×${p.lift}`).join('、') : '与其他术语共现太少（不足 10 篇），不计算。';
+}
+function sortableTable(tbl, cols, rows0, key, fmt){
+  let dir = -1;
+  const render = () => {
+    const rows = [...rows0].sort((a, b) => (a[key] > b[key] ? 1 : a[key] < b[key] ? -1 : 0) * dir);
+    tbl.innerHTML = '<thead><tr>' + cols.map(([k, n]) => `<th data-k="${k}">${n}${k === key ? (dir < 0 ? ' ↓' : ' ↑') : ''}</th>`).join('') + '</tr></thead><tbody></tbody>';
+    const tb = tbl.querySelector('tbody');
+    for (const r of rows){ const tr = document.createElement('tr'); for (const [k] of cols){ const td = document.createElement('td'); const [s, cls] = fmt(r, k); td.textContent = s; if (cls) td.className = cls; tr.appendChild(td); } tb.appendChild(tr); }
+  };
+  tbl.addEventListener('click', e => { const th = e.target.closest('th'); if (!th) return; if (th.dataset.k === key) dir = -dir; else { key = th.dataset.k; dir = -1; } render(); });
+  render();
+}
+function drawTable(){
+  const rows = T.map(t => ({...t, th:t.theme === '--' ? '其他方向' : t.theme, d:t.recent - t.early}));
+  sortableTable($('#tbl'), [['zh','术语'],['th','研究内容'],['n','论文数'],['early',`${EARLY_L} %`],['recent',`${RECENT_L} %`],['d','变化'],['slope10','近10年斜率'],['impact','相对被引']], rows, 'd',
+    (r, k) => [typeof r[k] === 'number' ? (k === 'n' ? String(r[k]) : k === 'd' ? sgn(r[k]) : r[k].toFixed(k === 'slope10' || k === 'impact' ? 2 : 1)) : r[k]]);
+}
+
+/* ---------- momentum × impact ---------- */
+function drawMap(){
+  const svg = $('#c-map'); svg.replaceChildren();
+  const w = W(svg), h = 480, m = {l:44, r:16, t:16, b:36}, iw = w - m.l - m.r, ih = h - m.t - m.b;
+  const pts = T.filter(t => t.n >= 30).map(t => ({...t, dx:t.recent - t.early}));
+  const xmin = Math.floor(Math.min(...pts.map(p => p.dx)) - 1), xmax = Math.ceil(Math.max(...pts.map(p => p.dx)) + 1);
+  const ymin = .6, ymax = Math.max(1.6, Math.ceil(Math.max(...pts.map(p => p.impact)) * 10) / 10 + .05);
+  const X = v => m.l + (v - xmin) / (xmax - xmin) * iw, V = v => m.t + ih - (v - ymin) / (ymax - ymin) * ih;
+  for (let v = Math.ceil(xmin / 2) * 2; v <= xmax; v += 2){ el('line', {x1:X(v), x2:X(v), y1:m.t, y2:m.t + ih, class:'gr'}, svg); txt(svg, X(v), h - 18, (v > 0 ? '+' : '') + v, {'text-anchor':'middle'}); }
+  for (let v = .6; v <= ymax + 1e-9; v += .2){ el('line', {x1:m.l, x2:w - m.r, y1:V(v), y2:V(v), class:'gr'}, svg); txt(svg, m.l - 6, V(v) + 4, v.toFixed(1), {'text-anchor':'end'}); }
+  el('line', {x1:X(0), x2:X(0), y1:m.t, y2:m.t + ih, stroke:'var(--neutral-strong)', 'stroke-width':1}, svg);
+  el('line', {x1:m.l, x2:w - m.r, y1:V(1), y2:V(1), stroke:'var(--neutral-strong)', 'stroke-width':1}, svg);
+  txt(svg, m.l + iw / 2, h - 2, `占比变化（百分点，${RECENT_L} 减 ${EARLY_L}）`, {'text-anchor':'middle'});
+  txt(svg, w - m.r, m.t + 12, '升温 · 高被引 ↗', {'text-anchor':'end', class:'lbl'});
+  txt(svg, m.l + 6, m.t + 12, '↖ 降温 · 高被引', {class:'muted'});
+  txt(svg, m.l + 4, V(1) - 6, '同年平均被引', {class:'muted'});
+  for (const p of [...pts].sort((a, b) => isMine(a) - isMine(b))){
+    const mine = isMine(p), cx = X(p.dx), cy = V(p.impact);
+    const g = el('g', {}, svg);
+    el('circle', {cx, cy, r:12, fill:'transparent'}, g);
+    el('circle', {cx, cy, r:mine ? 5.5 : 4.5, fill:mine ? 'var(--series-1)' : 'var(--neutral)', stroke:'var(--surface-1)', 'stroke-width':2}, g);
+    hover(g, () => [{v:`${sgn(p.dx)} 个百分点`, t:p.zh}, {t:`相对被引 ${p.impact.toFixed(2)} · ${p.n} 篇`}, {t:`${pct(p.early)} → ${pct(p.recent)} · ${p.theme === '--' ? '其他方向' : '研究内容 ' + p.theme}`}]);
+  }
+  // label your terms first, then the strongest others, skipping labels that would collide
+  const placed = pts.map(p => [X(p.dx) - 6, V(p.impact) - 6, X(p.dx) + 6, V(p.impact) + 6]);
+  const order = [...pts].sort((a, b) => (isMine(b) - isMine(a)) || (Math.abs(b.dx) + 4 * Math.abs(b.impact - 1)) - (Math.abs(a.dx) + 4 * Math.abs(a.impact - 1)));
+  for (const p of order){
+    const cx = X(p.dx), cy = V(p.impact), mine = isMine(p);
+    const probe = txt(svg, 0, -100, p.zh, {class:'lbl'}); const wlab = probe.getComputedTextLength() + 4; probe.remove();
+    let best = null;
+    for (const [dx, dy, anchor] of [[8, 4, 'start'], [-8, 4, 'end'], [8, -8, 'start'], [-8, -8, 'end'], [8, 16, 'start'], [-8, 16, 'end']]){
+      const x0 = anchor === 'start' ? cx + dx : cx + dx - wlab, y0 = cy + dy - 11, box = [x0, y0, x0 + wlab, y0 + 14];
+      if (box[0] < m.l || box[2] > w - m.r || box[1] < m.t + 14) continue;
+      if (!placed.some(b => !(box[2] < b[0] || box[0] > b[2] || box[3] < b[1] || box[1] > b[3]))){ best = {x:cx + dx, y:cy + dy, anchor, box}; break; }
+    }
+    if (!best) continue;
+    placed.push(best.box);
+    const t = txt(svg, best.x, best.y, p.zh, {'text-anchor':best.anchor, class:mine ? 'lbl' : 'muted'});
+    if (mine) t.setAttribute('style', 'font-weight:600');
+  }
+}
+
+/* ---------- gaps ---------- */
+function drawGaps(){
+  const svg = $('#c-gap'); svg.replaceChildren();
+  const rows = D.gaps, rh = 24, w = W(svg), m = {l:300, r:92, t:6, b:4}, iw = w - m.l - m.r, h = m.t + rows.length * rh + m.b;
+  svg.setAttribute('height', h);
+  const max = Math.max(...rows.map(r => r.n)), X = v => v / max * iw;
+  rows.forEach((r, i) => {
+    const y = m.t + i * rh + rh / 2, ctrl = r.name.includes('参照');
+    const g = el('g', {class:'row'}, svg);
+    el('rect', {class:'bg', x:0, y:y - rh / 2, width:w, height:rh, rx:4}, g);
+    txt(g, 6, y + 4, r.theme === '分区' ? '分区' : r.theme, {class:'muted'});
+    txt(g, m.l - 10, y + 4, r.name, {'text-anchor':'end', class:ctrl ? 'muted' : 'lbl'});
+    const old = r.n - r.recent;
+    if (old) el('rect', {x:m.l, y:y - 7, width:Math.max(1, X(old) - 1), height:14, rx:2, fill:'var(--neutral)'}, g);
+    if (r.recent) el('rect', {x:m.l + X(old), y:y - 7, width:Math.max(2, X(r.recent)), height:14, rx:2, fill:'var(--series-1)'}, g);
+    txt(g, m.l + X(r.n) + 6, y + 4, `${r.n} 篇`, {class:'lbl'});
+    hover(g, () => [{v:`${r.n} 篇`, t:r.name}, {t:`其中近 5 年 ${r.recent} 篇`}]);
+  });
+}
+
+/* ---------- author keywords ---------- */
+function drawKw(){
+  $('#kw-lead').textContent = `${D.meta.with_de.toLocaleString()} 篇（${pct(D.meta.with_de / D.meta.corpus * 100)}）论文有作者自己标注的关键词。这是 ES&T 那篇文章用的数据：作者怎么概括自己的研究，比从摘要里匹配词语更直接。英文后面是我的中文对照。`;
+  const svg = $('#c-kw'); svg.replaceChildren();
+  const rows = D.top_kw, rh = 19, w = W(svg), m = {l:200, r:40, t:4, b:4}, iw = w - m.l - m.r, h = m.t + rows.length * rh + m.b;
+  svg.setAttribute('height', h);
+  const max = rows[0].n, X = v => v / max * iw;
+  rows.forEach((r, i) => {
+    const y = m.t + i * rh + rh / 2, g = el('g', {class:'row'}, svg);
+    el('rect', {class:'bg', x:0, y:y - rh / 2, width:w, height:rh, rx:4}, g);
+    const lab = txt(g, m.l - 8, y + 4, r.k, {'text-anchor':'end', class:'lbl'});
+    if (kwz(r.k)){ const ts = el('tspan', {class:'muted', dx:4}, lab); ts.textContent = kwz(r.k); }
+    el('rect', {x:m.l, y:y - 6, width:Math.max(1, X(r.n)), height:12, rx:2, fill:'var(--series-1)', opacity:.85}, g);
+    txt(g, m.l + X(r.n) + 5, y + 4, r.n, {class:'muted'});
+    hover(g, () => [{v:`${r.n} 篇`, t:r.k + (kwz(r.k) ? `（${kwz(r.k)}）` : '')}, {t:`${pct(r.early)} → ${pct(r.recent)} · 相对被引 ${r.impact.toFixed(2)}`}]);
+  });
+  const mk = (id, list, up) => {
+    const ol = $(id); ol.replaceChildren();
+    const mx = Math.max(...list.flatMap(p => [p.early, p.recent]));
+    for (const p of list.slice(0, 14)){
+      const li = document.createElement('li');
+      const a = document.createElement('span'); a.textContent = p.k; if (kwz(p.k)){ const s = document.createElement('small'); s.textContent = kwz(p.k); a.appendChild(s); } li.appendChild(a);
+      const sv = el('svg', {class:'mini', viewBox:'0 0 80 10', preserveAspectRatio:'none'}); li.appendChild(sv);
+      el('rect', {x:0, y:1, width:Math.max(1, p.early / mx * 80), height:3, rx:1.5, fill:'var(--neutral)'}, sv);
+      el('rect', {x:0, y:6, width:Math.max(1, p.recent / mx * 80), height:3, rx:1.5, fill:up ? 'var(--up)' : 'var(--down)'}, sv);
+      const em = document.createElement('em'); em.textContent = `${p.early.toFixed(1)}→${p.recent.toFixed(1)}`; li.appendChild(em);
+      li.addEventListener('pointermove', e => showTip(e, [{v:`${pct(p.early)} → ${pct(p.recent)}`, t:p.k}, {t:`共 ${p.n} 篇 · 相对被引 ${p.impact.toFixed(2)}`}]));
+      li.addEventListener('pointerleave', hideTip);
+      ol.appendChild(li);
+    }
+  };
+  mk('#k-up', D.rising_kw, true); mk('#k-down', D.falling_kw, false);
+}
+
+/* ---------- topics ---------- */
+function drawTopics(){
+  const box = $('#topics'); box.replaceChildren();
+  const tops = [...D.topics].sort((a, b) => b.slope10 - a.slope10);
+  const gmax = Math.max(...tops.flatMap(t => t.share));
+  for (const t of tops){
+    const d = document.createElement('div'); d.className = 'tp';
+    d.innerHTML = `<h4></h4><div class="w"></div><svg height="56"></svg><div class="s"><span>趋势 <b></b></span><span>相对被引 <b></b></span><span><b></b> 篇</span></div>`;
+    d.querySelector('h4').textContent = t.label;
+    d.querySelector('.w').textContent = t.words.slice(0, 9).join(' · ');
+    const bs = d.querySelectorAll('.s b'); bs[0].textContent = sgn(t.slope10, 2); bs[1].textContent = t.impact.toFixed(2); bs[2].textContent = t.n;
+    box.appendChild(d);
+    const svg = d.querySelector('svg');
+    requestAnimationFrame(() => {
+      const {w} = spark(svg, t.share, t.slope10 >= 0, gmax);
+      const hit = el('rect', {x:0, y:0, width:w, height:56, fill:'transparent'}, svg);
+      hit.addEventListener('pointermove', e => { const r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(Y.length - 1, Math.round((e.clientX - r.left) / w * (Y.length - 1)))); showTip(e, [{v:t.share[i].toFixed(1) + '%', t:'平均主题权重'}, {t:`${Y[i]} · ${t.label}`}]); });
+      hit.addEventListener('pointerleave', hideTip);
+    });
+  }
+}
+
+/* ---------- regions & species ---------- */
+function dumbList(svg, rows0, mineName){
+  svg.replaceChildren();
+  const rows = [...rows0].sort((a, b) => b.recent - a.recent);
+  const rh = 24, w = W(svg), m = {l:Math.min(250, w * .45), r:56, t:20, b:4}, iw = w - m.l - m.r, h = m.t + rows.length * rh + m.b;
+  svg.setAttribute('height', h);
+  const mx = Math.max(...rows.flatMap(r => [r.early, r.recent])), step = mx > 25 ? 10 : 5, max = Math.ceil(mx / step) * step, X = v => m.l + v / max * iw;
+  for (let v = 0; v <= max; v += step){ el('line', {x1:X(v), x2:X(v), y1:m.t - 4, y2:h, class:'gr'}, svg); txt(svg, X(v), m.t - 8, v + '%', {'text-anchor':'middle'}); }
+  rows.forEach((r, i) => {
+    const y = m.t + i * rh + rh / 2, up = r.recent >= r.early, c = up ? 'var(--up)' : 'var(--down)';
+    const g = el('g', {class:'row'}, svg);
+    el('rect', {class:'bg', x:0, y:y - rh / 2, width:w, height:rh, rx:4}, g);
+    const lab = txt(g, m.l - 10, y + 4, r.name, {'text-anchor':'end', class:'lbl'});
+    if (mineName.includes(r.name)) markLabel(g, lab, y);
+    el('line', {x1:X(r.early), x2:X(r.recent), y1:y, y2:y, stroke:c, 'stroke-width':2, opacity:.55}, g);
+    el('circle', {cx:X(r.early), cy:y, r:4.5, fill:'var(--neutral)', stroke:'var(--surface-1)', 'stroke-width':2}, g);
+    el('circle', {cx:X(r.recent), cy:y, r:5, fill:c, stroke:'var(--surface-1)', 'stroke-width':2}, g);
+    txt(g, w - 4, y + 4, `${r.n} 篇`, {class:'muted', 'text-anchor':'end'});
+    hover(g, () => [{v:`${pct(r.early)} → ${pct(r.recent)}`, t:r.name}, {t:`共 ${r.n} 篇 · 相对被引 ${r.impact.toFixed(2)}`}]);
+  });
+}
+const drawReg = () => { dumbList($('#c-reg'), D.regions, ['塔里木河']); dumbList($('#c-sp'), D.species, ['胡杨', '灰杨', '柽柳属']); };
+
+/* ---------- journals ---------- */
+function drawJour(){
+  const svg = $('#c-jour'); svg.replaceChildren();
+  const rows = D.journals, rh = 22, w = W(svg), m = {l:Math.min(330, w * .42), r:70, t:4, b:4}, iw = w - m.l - m.r, h = m.t + rows.length * rh + m.b;
+  svg.setAttribute('height', h);
+  const max = rows[0].n, X = v => v / max * iw;
+  rows.forEach((r, i) => {
+    const y = m.t + i * rh + rh / 2, g = el('g', {class:'row'}, svg), old = r.n - r.recent;
+    el('rect', {class:'bg', x:0, y:y - rh / 2, width:w, height:rh, rx:4}, g);
+    const lab = txt(g, m.l - 10, y + 4, r.name, {'text-anchor':'end', class:'lbl'});
+    for (let k = r.name.length; lab.getComputedTextLength() > m.l - 14 && k > 8; k--) lab.textContent = r.name.slice(0, k) + '…';
+    if (old) el('rect', {x:m.l, y:y - 6, width:Math.max(1, X(old) - 1), height:12, rx:2, fill:'var(--neutral)'}, g);
+    if (r.recent) el('rect', {x:m.l + X(old), y:y - 6, width:Math.max(2, X(r.recent)), height:12, rx:2, fill:'var(--series-1)'}, g);
+    txt(g, m.l + X(r.n) + 6, y + 4, `${r.n} 篇`, {class:'muted'});
+    hover(g, () => [{v:`${r.n} 篇`, t:r.name}, {t:`其中近 5 年 ${r.recent} 篇（${pct(r.recent / r.n * 100)}）`}]);
+  });
+}
+
+/* ---------- comparison ---------- */
+function drawCmp(){
+  const C = D.compare, M = D.compare_meta, agree = C.filter(c => c.agree).length, dis = C.filter(c => !c.agree);
+  $('#cmp-title').textContent = M.title; $('#nav-cmp').textContent = M.title.replace('分析结果', '').replace('1 区 TOP 期刊与', '与');
+  $('#cmp-cav').textContent = M.caveat;
+  $('#cmp-lead').textContent = `${M.lead}${C.length} 个可对照的术语中，${agree} 个变化方向一致` + (dis.length ? `；方向相反的是：${dis.map(c => c.zh).join('、')}。` : '。') + (M.after || '');
+  sortableTable($('#cmp'), [['zh','术语'],['a',`${M.a} 早→近`],['ad',`${M.a} 变化`],['b',`${M.b} 早→近`],['bd',`${M.b} 变化`],['agree','方向']], C.map(c => ({...c, a:c.a_e, b:c.b_e})), 'bd',
+    (r, k) => k === 'zh' ? [r.zh] : k === 'a' ? [`${r.a_e.toFixed(1)} → ${r.a_r.toFixed(1)}%`] : k === 'b' ? [`${r.b_e.toFixed(1)} → ${r.b_r.toFixed(1)}%`] : k === 'agree' ? [r.agree ? '一致' : (Math.abs(r.ad) < 1 || Math.abs(r.bd) < 1 ? '相反（变化小）' : '相反'), r.agree ? 'ok' : 'no'] : [sgn(r[k])]);
+}
+
+/* ---------- papers ---------- */
+function drawPapers(){
+  const ol = $('#papers'); ol.replaceChildren();
+  for (const p of D.top_cited_recent){
+    const li = document.createElement('li'), a = document.createElement('a');
+    a.textContent = p.t; a.href = 'https://doi.org/' + p.doi; a.target = '_blank'; a.rel = 'noopener';
+    a.addEventListener('click', e => { if (EMBED){ e.preventDefault(); post({type:'research-interactive:url', url:a.href}); } });
+    const m = document.createElement('div'); m.className = 'm'; m.textContent = `${p.y} · ${p.j} · 被引 ${p.c}`;
+    li.append(a, m); ol.appendChild(li);
+  }
+}
+
+/* ---------- recommendations & method ---------- */
+const tt = id => T.find(t => t.id === id);
+const fmt = id => { const t = tt(id); return `${t.zh} ${pct(t.early)}→${pct(t.recent)}（被引 ${t.impact.toFixed(2)}，${t.n} 篇）`; };
+const gap = name => { const g = D.gaps.find(x => x.name.startsWith(name)); return `${g.name}：${g.n} 篇`; };
+const th = id => D.themes.find(t => t.id === id);
+const RECO = [
+  ['05', '临界水盐阈值：最该突出的创新点', `领域里"阈值"类研究一直很少（${pct(tt('thr').early)}→${pct(tt('thr').recent)}），但被引高（${tt('thr').impact.toFixed(2)}）。已有的阈值几乎都是"地下水位阈值"，而且多针对生理指标；同时考虑水分和盐分的联合阈值全库只有个位数，落到群落层面（多样性、更新、稳定性）的也不多。把"临界水盐条件"定义为群落结构、更新和稳定性的联合阈值，是你论文最有辨识度的地方。`, ['thr', 'salt', 'gw'], ['水分 × 盐分', '群落层面', '地下水位阈值']],
+  ['02', '种间关系与生态位：五大内容里升温最快', `研究内容 02 的占比从 ${pct(th('02').early)} 升到 ${pct(th('02').recent)}，近 10 年斜率在五项里最大。拉动它的是稳定同位素、水分来源（被引 ${tt('wsrc').impact.toFixed(2)}，五大内容里最高）和群落稳定性。但用同位素去量化"水分生态位"、再解释竞争与共存的论文还很少。你的设计（不同龄级、不同群落的水源贡献 → 生态位重叠 → 共存与稳定）正好落在这个交叉点上。`, ['wsrc', 'iso', 'stab'], ['稳定同位素 ×', '种间关联']],
+  ['04', '遗传：从"抗盐基因"转向"种群与景观基因组"', `遗传类论文被引最高（${th('04').impact.toFixed(2)}），但几乎都是分子生理：胡杨抗盐、抗旱基因的表达（${gap('基因组测序 × 基因表达').split('：')[1]}）。种群遗传结构的占比反而下降（${pct(tt('gdiv').early)}→${pct(tt('gdiv').recent)}），塔里木河的种群遗传 / 局地适应研究全库只有个位数。沿上中下游、水盐梯度做胡杨群体基因组和基因型—环境关联，空白很明显；但工作量大、要和群落部分衔接好。`, ['gseq', 'gexpr', 'gdiv'], ['塔里木河的种群遗传', '基因组测序 × 种群']],
+  ['03', '空间格局与更新：格局在升，更新在降', `点格局 / 空间格局在上升（${pct(tt('pp').early)}→${pct(tt('pp').recent)}），龄级 / 径级结构斜率也为正，但被引偏低（${tt('age').impact.toFixed(2)}）；更新 / 幼苗的占比明显下降（${pct(tt('recruit').early)}→${pct(tt('recruit').recent)}）。动态模拟在本领域很少：严格写明"个体基模型"的只有 1 篇，连同阶段结构 / 矩阵等种群动态模型也只有 ${tt('ibm').n} 篇，多数针对美国的三角叶杨。建议把"分龄"的点格局和更新瓶颈连起来，用来回答"群落能否自我维持"，并接到 05 的阈值上；个体基模型新颖，但要有足够的复测数据校准。`, ['pp', 'recruit', 'age'], ['点格局 × 龄级', '个体基 / 种群动态模型']],
+  ['01', '群落分布：从描述多样性到功能和预测', `物种多样性、群落组成基本持平，被引在 1 以下；功能多样性 / 功能性状翻倍多（${pct(tt('func').early)}→${pct(tt('func').recent)}），遥感和机器学习增长最快之列（机器学习 ${pct(tt('ml').early)}→${pct(tt('ml').recent)}）。高光谱在河岸林群落上的应用很少，是新意，但要有地面标定。建议把 PCA / CCA 的格局描述升级为功能多样性 + 机器学习制图，覆盖全干流。`, ['func', 'div', 'ml'], ['高光谱 ×', '功能多样性 ×']],
+  ['分区', '分区设计本身就是卖点：塔里木河研究集中在下游', `塔里木河已取代美国西南，成为近年发文占比最高的区域（ ${pct(D.regions[0].early)}→${pct(D.regions[0].recent)}），有中国作者的论文占比 ${pct(cnE)}→${pct(cnR)}，同质化竞争在加剧。但其中大部分研究的是下游，涉及上、中游或全干流的少得多。你"上中下游 × 距河 × 群落类型 × 龄级"的分层设计，正好补这个缺口；同时把论文放进气候变化（${pct(tt('climate').early)}→${pct(tt('climate').recent)}）与生态输水（被引 ${tt('ewc').impact.toFixed(2)}）的背景里讨论。`, ['climate', 'ewc', 'resil'], ['塔里木河上、中游', '塔里木河下游']],
+];
+const reg = n => D.regions.find(r => r.name.startsWith(n));
+const RECO_TOP = JF ? [
+  ['05', '水盐驱动与阈值：顶刊里最热的内容', `在这 ${D.meta.corpus} 篇 1 区 TOP 论文里，研究内容 05 的占比从 ${pct(th('05').early)} 升到 ${pct(th('05').recent)}，近 10 年斜率在五项中最大：地下水位、生态输水、阈值都在上升。但同时考虑水分和盐分的联合阈值一篇都没有，落到群落层面的阈值也只有个位数。用群落结构、更新和稳定性来定义"临界水盐条件"，是你最有可能进这些期刊的部分。`, ['gw', 'ewc', 'thr'], ['水分 × 盐分', '群落层面']],
+  ['05', '归因：说清气候、人类活动和生态输水各占多少', `顶刊论文越来越多地回答"谁在驱动"：驱动因子 / 相对贡献从 ${pct(tt('contrib').early)} 升到 ${pct(tt('contrib').recent)}，气候变化和人类活动也在快速上升。用结构方程或广义加性模型做水盐贡献率的论文还很少（分别 ${tt('sem').n} 篇和 ${tt('gam').n} 篇）。你计划的"量化水—盐因子对群落的贡献率"正好对上，讨论时把气候与生态输水作为背景驱动一起放进去。`, ['contrib', 'climate', 'human'], []],
+  ['01', '群落分布：遥感 + 机器学习是常见路线', `遥感在这些期刊里的占比高（${pct(tt('rs').early)}→${pct(tt('rs').recent)}），机器学习也在快速增长（${pct(tt('ml').early)}→${pct(tt('ml').recent)}）；单纯描述群落组成的论文反而在减少，功能性状、高光谱的论文只有个位数。把样地群落数据当作地面真值，用高光谱或机器学习做全干流的群落制图，更容易进这些期刊。`, ['rs', 'ml', 'comm'], ['高光谱 ×']],
+  ['02', '种间关系：从"水分来源"切入', `水分来源 / 用水策略在顶刊里稳定上升（${pct(tt('wsrc').early)}→${pct(tt('wsrc').recent)}），被引 ${tt('wsrc').impact.toFixed(2)}，稳定同位素也在增加；而生态位、共存的论文各只有几篇，用同位素回答生态位或竞争问题的只有 ${D.gaps.find(g => g.name.startsWith('稳定同位素')).n} 篇。用"水分生态位分化"把同位素数据和共存、稳定联系起来，并接到地下水和盐分梯度上，是有希望的写法。`, ['wsrc', 'iso', 'niche'], ['稳定同位素 ×']],
+  ['03 / 04', '格局、更新与遗传：在这些期刊里很少', `点格局论文不多（${tt('pp').n} 篇），但被引不低（${tt('pp').impact.toFixed(2)}）；更新 / 幼苗在下降；种群遗传结构近 5 年为 0 篇，个体基 / 种群动态模型只有 ${tt('ibm').n} 篇。这可能说明是空白，也可能是这类论文多发表在不在这份表里的专业期刊。建议把这两部分作为支撑 05 的机制证据（例如"哪个龄级的更新先在什么水盐条件下失败"），这样更容易被这些期刊接受。`, ['pp', 'recruit', 'gdiv'], ['点格局 × 龄级', '塔里木河的种群遗传']],
+  ['分区', '塔里木河在顶刊里的比重快速上升', `在这些期刊里，塔里木河研究的占比从 ${pct(reg('塔里木河').early)} 升到 ${pct(reg('塔里木河').recent)}，美国西南从 ${pct(reg('美国西南').early)} 降到 ${pct(reg('美国西南').recent)}；有中国作者的论文占比 ${pct(cnE)}→${pct(cnR)}。其中多数做下游，涉及上、中游或全干流的很少。"上中下游 × 距河 × 群落类型 × 龄级"的分区设计是你和同类研究拉开差距的地方。韧性和生态系统服务在这些期刊里被引最高，但样本只有十几篇，可以作为讨论的落脚点。`, ['resil', 'es'], ['塔里木河上、中游', '塔里木河下游']],
+] : null;
+$('#reco').innerHTML = (RECO_TOP || RECO).map(([id, h, p, ids, gs]) => `<div class="rc"><h4><small>${id === '分区' ? '分区设计' : '研究内容 ' + id}</small>${h}</h4><p>${p}</p><div class="ev">依据：${[...ids.map(fmt), ...gs.map(gap)].join('；')}</div></div>`).join('');
+$('#method').innerHTML = `
+<p><b>数据。</b>Web of Science 核心合集，检索式 <code>${D.meta.query.replace(/</g, '&lt;')}</code>，导出完整记录 ${D.meta.records.toLocaleString()} 篇（含 2026 年；2027 年的 5 篇提前在线论文已去掉）。检索要求"河岸 + 干旱"或直接提到胡杨 / 多枝柽柳，不要求研究内容，所以会混入河岸鸟类、昆虫、微生物分类、古生物地层等研究；用植物相关词过滤（至少 2 个不同的植物词），并去掉新种描述（sp. nov.）和深时古生物论文，保留 ${(D.meta.plant_corpus || D.meta.corpus).toLocaleString()} 篇。</p>${JF ? `<p><b>期刊筛选。</b>按「${JF.name}」表（${JF.n.toLocaleString()} 种期刊）的 ISSN / eISSN 与每篇论文的 ISSN 匹配（找不到 ISSN 时用刊名精确匹配），只保留表中期刊上的论文，共 ${D.meta.corpus} 篇。同一套分析在全部期刊上的结果见"全部期刊"版本。</p>` : ''}
+<p><b>方法。</b>仿照 Zhu 等（2021, ES&amp;T）：① 按你的五大研究内容整理 ${T.filter(isMine).length} 个术语，另加 ${T.length - T.filter(isMine).length} 个领域常见方向，用正则匹配标题、摘要、作者关键词和 Keywords Plus，统计每年提到它的论文比例；② 作者关键词合并同义写法后，用对数优势比比较近期与早期；③ TF-IDF + NMF 主题模型（12 个主题）；④ 术语共现的提升度与"研究空白"组合计数；⑤ 被引数按出版年归一化。</p>
+<p><b>局限。</b>只统计"提到"某词的论文比例，不等于研究深度；"研究空白"按共现计数，可能漏掉用其他说法的论文，也可能把只顺带提到的论文算进来；Web of Science 核心合集几乎只收英文期刊，中文期刊上的塔里木河研究（数量很多）不在其中，需要从知网补；2026 年的被引还在累积。结论适合用来看方向，不适合作为精确数字引用。</p>
+<p><b>可复现。</b>脚本在 H:\\文档\\graphify\\领域趋势：wos 文件夹放导出文件，analyze_wos.py（分析）、make_wos_report.py（生成本页）。全部期刊版本为 领域趋势分析_全部期刊.html（--journals 参数控制是否筛选），旧的 OpenAlex 版本保存为 领域趋势分析_OpenAlex.html。</p>`;
+
+/* ---------- draw all, theme, embedding ---------- */
+// Obsidian's research-interactive plugin renders us in a srcdoc iframe (about:srcdoc); any other frame,
+// e.g. PowerPoint's Web Viewer, gets the normal standalone page
+const EMBED = window.parent !== window && location.href.startsWith('about:');
+const post = m => window.parent.postMessage(m, '*');
+// testing aid: #only=s-map shows one section
+if (H.get('only')) document.querySelectorAll('section,.kpis,nav.toc').forEach(s => { if (s.id !== H.get('only')) s.style.display = 'none'; });
+function drawAll(){ drawOut(); drawCN(); drawThemes(); drawDumb(); drawDetail(); drawMap(); drawGaps(); drawKw(); drawTopics(); drawReg(); drawJour(); }
+drawAll(); drawTable(); drawCmp(); drawPapers();
+let lastW = 0; new ResizeObserver(() => { const w = document.body.clientWidth; if (Math.abs(w - lastW) > 4){ lastW = w; drawAll(); } }).observe(document.body);
+const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k, v){ try { localStorage.setItem(k, v); } catch {} } };
+const root = document.documentElement;
+root.dataset.theme = H.get('theme') || store.get('trend-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+$('#theme').onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; store.set('trend-theme', root.dataset.theme); };
+if (EMBED){
+  root.classList.add('embed');
+  addEventListener('message', e => { const d = e.data; if (d && d.type === 'research-interactive:init' && d.theme) root.dataset.theme = d.theme.dark ? 'dark' : 'light'; });
+  post({type:'research-interactive:ready'});
+  post({type:'research-interactive:height', height: Math.max(700, Math.min(1000, Math.round(screen.availHeight * .8)))});
+  $('#fs').onclick = () => post({type:'research-interactive:fullscreen'});
+  // in-page anchors must scroll this frame, not navigate it
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'}); });
+}
+</script>
+</body>
+</html>
